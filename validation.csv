@@ -246,7 +246,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 245,60,7,黃銅夜觀望遠鏡,allied,金幣,,68,再便宜一點賣我啦，拜託拜託。,haggle,polite,,,,請求再降價,counter,68,,,唉，你真的很會磨，68金幣，這是最後的底線。
 246,60,8,黃銅夜觀望遠鏡,allied,金幣,,68,六十三金幣！這種爛望遠鏡也敢開那麼貴，你是想坑我吧？,offer,severe,63,,,出價，嫌望遠鏡爛，指責坑人,leave,,,,好意思罵我？朋友也有底線，今天到此為止，請回吧。
 247,61,1,磨光大扇貝餐盤,friendly,金幣,place1=雲杉驛,17,晚上要請朋友吃海鮮，這個扇貝盤子看起來很適合，老闆怎麼算？,haggle,plain,,,,說要請客，問盤子價錢,counter,17,,,這個餐盤17金幣，不貴的。
-248,61,2,磨光大扇貝餐盤,friendly,金幣,place1=雲杉驛,17,拜託啦，9金幣賣我好嗎？這個盤子磨得好亮，真喜歡。,offer,polite,9,,,出價，稱讚盤子磨得亮,counter,16,,,9金幣太低了，我給你16金幣，已經很優惠了。
+248,61,2,磨光大扇貝餐盤,friendly,金幣,place1=雲杉驛,17,拜託啦，9金幣賣我好嗎？這個盤子磨得好亮，真喜歡。,offer,polite,9,,,出價，稱讚盤子磨得亮,counter,16,,,9金幣太低了，我算你16金幣，已經很優惠了。
 249,61,3,磨光大扇貝餐盤,friendly,金幣,place1=雲杉驛,16,這扇貝是在哪片海邊撈的呀？,chat,plain,,,,問扇貝是哪片海撈的,talk,,,,是東邊礁岩那一帶的，我們漁村的老人家親手磨的。
 250,61,4,磨光大扇貝餐盤,friendly,金幣,place1=雲杉驛,16,那就十一吧。,offer,plain,11,,,出價,counter,15,,,再加一點，15金幣怎麼樣？
 251,61,5,磨光大扇貝餐盤,friendly,金幣,place1=雲杉驛,15,14金幣啦，一個破盤子也想賣這麼貴。,offer,mild,14,,,嫌盤子破，嫌價高,sell,14,,,嘴巴真壞……算了，看在朋友份上，14金幣賣你。
@@ -353,7 +353,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 352,87,3,暗影斗篷,friendly,金幣,place1=淺礁島;place2=遠帆碼頭;place3=栗樹莊,748,斗篷是深灰色的，帽子還有一圈滾邊,chat,plain,,,,說斗篷深灰色，帽子有滾邊,talk,,,,對啊，顏色低調，穿起來也很輕便。
 353,87,4,暗影斗篷,friendly,金幣,place1=淺礁島;place2=遠帆碼頭;place3=栗樹莊,748,最近店裡生意怎麼樣？,inquire,plain,,self,,問店裡最近生意,talk,,店裡最近客人不多,,最近客人不太多，不過有你來就熱鬧多了。
 354,87,5,暗影斗篷,friendly,金幣,place1=淺礁島;place2=遠帆碼頭;place3=栗樹莊,748,麻煩跟我說說最近的消息。,inquire,polite,,news,,請說說最近的消息,talk,,淺礁島最近來了不少商人,,聽說淺礁島最近來了不少商人，你可以去看看。
-355,88,1,龍之心,allied,金幣,place1=琥珀泉;place2=螢火沼,17250,龍之心要多少錢,haggle,plain,,,,問龍之心價格,counter,17250,,,龍之心17250金幣，不虛報。
+355,88,1,龍之心,allied,金幣,place1=琥珀泉;place2=螢火沼,17250,龍之心要多少錢,haggle,plain,,,,問龍之心價格,counter,17250,,,龍之心17250金幣，不會亂喊價。
 356,88,2,龍之心,allied,金幣,place1=琥珀泉;place2=螢火沼,17250,遠帆碼頭要往哪裡走,inquire,plain,,place,,問某個陌生地點在哪,talk,,,,這個地名我沒聽過，幫不上忙。
 357,88,3,龍之心,allied,金幣,place1=琥珀泉;place2=螢火沼,17250,附近能泡湯嗎,inquire,plain,,place,,問附近哪裡能泡湯,talk,,琥珀泉可以泡湯,,有啊，琥珀泉可以泡湯喔。
 358,88,4,龍之心,allied,金幣,place1=琥珀泉;place2=螢火沼,17250,你到底知不知道哪有貨，快說,inquire,mild,,trade,,問哪裡還有貨,talk,,,,別處的貨我真的不清楚，抱歉啊。
