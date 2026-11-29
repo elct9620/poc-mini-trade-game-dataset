@@ -91,14 +91,14 @@ Whether the message carries out the action, such as leaving instead of selling, 
 
 ### History Use
 
-A recall row is asked twice, with its history and with `history: none`. `history_used` counts, on the call the row's `recall` names, the rows whose answer changed.
+A recall row is asked twice, with its history and with `history: none`. `history_used` counts, on the call the row's `recall` names, the rows that needed their history.
 
-| `recall`  | Changed means                              |
-|-----------|--------------------------------------------|
-| `extract` | Intent, topic, or subject differs          |
-| `render`  | The message differs                        |
+| `recall`  | A row counts when                                        |
+|-----------|----------------------------------------------------------|
+| `extract` | Intent, topic, and subject are right with history and wrong without |
+| `render`  | The message differs                                      |
 
-A high rate shows the model reads history. A render change is not yet a correct change, so read the two messages in the report.
+An extract row right without history is not counted, so a lucky guess is not taken for reading history. A render change is not yet a correct change, so read the two messages in the report.
 
 ### Learning Slices
 

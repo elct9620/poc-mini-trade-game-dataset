@@ -64,15 +64,16 @@ class Evaluation
       }
     end
 
-    # Returns whether a recall row's answer changed when its history was taken away: the extract labels for an
-    # extract recall row, the message for a render recall row. nil for any other row or call.
+    # Returns whether a recall row needed its history. An extract recall row counts when its labels are right with
+    # history and wrong without, so a lucky guess without history is not mistaken for reading it; a render recall
+    # row counts when its message changed, since a message has no single right answer. nil for any other row or call.
     def history_used(row, call, with_history, without_history)
       return nil unless row['recall'].to_s == call.to_s
 
       return with_history.to_s != without_history.to_s if call.to_s == 'render'
 
-      fields = %w[intent topic subject]
-      parse_object(with_history)&.slice(*fields) != parse_object(without_history)&.slice(*fields)
+      expected = { 'intent' => row['intent'], 'topic' => presence(row['topic']), 'subject' => presence(row['subject']) }
+      parse_object(with_history)&.slice(*expected.keys) == expected && parse_object(without_history)&.slice(*expected.keys) != expected
     end
 
     def note_clean?(row, note)

@@ -71,15 +71,26 @@ RSpec.describe Evaluation::Judge do
   end
 
   describe '.history_used' do
-    let(:row) { VALID_ROW.merge('recall' => recall) }
+    let(:row) { VALID_ROW.merge('recall' => recall, 'intent' => 'inquire', 'topic' => 'people', 'subject' => 'person1') }
     let(:with) { '{"intent":"inquire","topic":"people","subject":"person1","note":"問他"}' }
 
-    context 'when an extract recall row loses its subject without history' do
+    context 'when an extract recall row is right with history and wrong without' do
       let(:recall) { 'extract' }
 
       it { expect(described_class.history_used(row, 'extract', with, with.sub('"person1"', 'null'))).to be(true) }
-      it { expect(described_class.history_used(row, 'extract', with, with.sub('問他', '問人'))).to be(false) }
       it { expect(described_class.history_used(row, 'render', 'a', 'b')).to be_nil }
+    end
+
+    context 'when an extract recall row is right even without history' do
+      let(:recall) { 'extract' }
+
+      it { expect(described_class.history_used(row, 'extract', with, with.sub('問他', '問人'))).to be(false) }
+    end
+
+    context 'when an extract recall row is wrong with history' do
+      let(:recall) { 'extract' }
+
+      it { expect(described_class.history_used(row, 'extract', with.sub('"person1"', '"person2"'), with.sub('"person1"', 'null'))).to be(false) }
     end
 
     context 'when a render recall row changes its message' do
