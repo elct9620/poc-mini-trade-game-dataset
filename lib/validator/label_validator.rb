@@ -14,7 +14,7 @@ module Validator
   class LabelValidator < BaseValidator
     VALUES = {
       'relationship' => %w[hostile neutral friendly allied],
-      'intent' => %w[offer haggle chat threat],
+      'intent' => %w[offer haggle chat threat inquire],
       'attitude' => %w[polite plain mild severe],
       'action' => %w[sell counter leave talk]
     }.freeze

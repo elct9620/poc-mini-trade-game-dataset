@@ -22,6 +22,14 @@ RSpec.describe Validator::LabelValidator do
       it { is_expected.to be(true) }
     end
 
+    context 'when an inquiry turn talks' do
+      let(:row) do
+        VALID_ROW.merge('intent' => 'inquire', 'offer' => '', 'action' => 'talk', 'action_price' => '', 'message' => '開了好些年啦。')
+      end
+
+      it { is_expected.to be(true) }
+    end
+
     context 'when the message names a number that is neither the price nor the offer' do
       let(:row) { VALID_ROW.merge('message' => '上次5000金幣，這次4606金幣。') }
 
