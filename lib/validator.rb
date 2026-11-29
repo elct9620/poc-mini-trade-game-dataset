@@ -2,6 +2,7 @@
 
 require_relative 'validator/column_validator'
 require_relative 'validator/label_validator'
+require_relative 'validator/turn_validator'
 
 ##
 # = Validator
@@ -15,6 +16,6 @@ module Validator
 
   # Returns a new instance of every row validator, columns first so labels are checked on complete rows.
   def all
-    [ColumnValidator.new, LabelValidator.new]
+    [ColumnValidator.new, LabelValidator.new, TurnValidator.new]
   end
 end

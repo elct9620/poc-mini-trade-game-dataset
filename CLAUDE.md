@@ -14,14 +14,15 @@ The contract for both calls — prompt layout, fields, row columns, currency swa
 
 `train.csv`, `validation.csv`, and `test.csv` hold one bargaining turn per row:
 
-- `id`, `item_name`, `relationship` (`hostile`, `neutral`, `friendly`, `allied`), `currency` (the currency word the text uses)
-- `price`, `previous_player`, `previous_npc`: extract context
+- `id`, `dialogue`, `turn`: row identity and its place in a negotiation; the previous turn and history come from earlier rows
+- `item_name`, `relationship` (`hostile`, `neutral`, `friendly`, `allied`), `currency` (the currency word the text uses), `vars` (registered names, `person1=…;place1=…`)
+- `price`: extract context
 - `input`: the player's line
-- `intent` (`offer`, `haggle`, `chat`, `threat`), `attitude` (`polite`, `plain`, `mild`, `severe`), `offer`: the extract reply
-- `action` (`sell`, `counter`, `leave`, `talk`), `action_price`: the game's decision given to render
+- `intent` (`offer`, `haggle`, `chat`, `threat`, `inquire`), `attitude` (`polite`, `plain`, `mild`, `severe`), `offer`, `topic` (`self`, `people`, `place`, `news`, `trade`), `subject`, `note`: the extract reply
+- `action` (`sell`, `counter`, `leave`, `talk`), `action_price`, `info`: the game's decision given to render
 - `message`: the render reply
 
-Emotion is not stored; conversion maps attitude to emotion by the table in the contract.
+Emotion is not stored; conversion maps attitude to emotion by the table in the contract. Text keeps literal values and names; conversion turns them into slots.
 
 ## Architecture
 

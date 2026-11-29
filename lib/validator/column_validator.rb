@@ -12,8 +12,8 @@ module Validator
   # - {docs/features/npc-calls.md}[docs/features/npc-calls.md]
   ##
   class ColumnValidator < BaseValidator
-    REQUIRED = %w[id item_name relationship currency price input intent attitude action message].freeze
-    NUMBERS = %w[price offer action_price].freeze
+    REQUIRED = %w[id dialogue turn item_name relationship currency price input intent attitude action message].freeze
+    NUMBERS = %w[dialogue turn price offer action_price].freeze
 
     # Validates the row's columns.
     #
@@ -24,10 +24,6 @@ module Validator
 
       malformed = NUMBERS.find { |column| !blank?(row[column]) && !positive_integer?(row[column]) }
       raise ValidationError, "'#{malformed}' must be a positive integer" if malformed
-
-      if blank?(row['previous_player']) != blank?(row['previous_npc'])
-        raise ValidationError, "'previous_player' and 'previous_npc' must be set together"
-      end
 
       true
     end

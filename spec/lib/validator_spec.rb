@@ -8,6 +8,6 @@ RSpec.describe Validator do
     subject(:validators) { described_class.all }
 
     it { expect(validators).to all(respond_to(:validate)) }
-    it { expect(validators.map(&:class)).to eq([Validator::ColumnValidator, Validator::LabelValidator]) }
+    it { expect(validators.map(&:class)).to eq([Validator::ColumnValidator, Validator::LabelValidator, Validator::TurnValidator]) }
   end
 end

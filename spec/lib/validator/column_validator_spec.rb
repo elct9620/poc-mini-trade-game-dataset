@@ -14,8 +14,8 @@ RSpec.describe Validator::ColumnValidator do
       it { is_expected.to be(true) }
     end
 
-    context 'when a first turn leaves the previous turn and optional numbers empty' do
-      let(:row) { VALID_ROW.merge('previous_player' => '', 'previous_npc' => '', 'offer' => '', 'action_price' => '') }
+    context 'when optional numbers are empty' do
+      let(:row) { VALID_ROW.merge('offer' => '', 'action_price' => '') }
 
       it { is_expected.to be(true) }
     end
@@ -32,10 +32,10 @@ RSpec.describe Validator::ColumnValidator do
       it { expect { validate }.to raise_error(ValidationError, "'offer' must be a positive integer") }
     end
 
-    context 'when only half of the previous turn is set' do
-      let(:row) { VALID_ROW.merge('previous_npc' => '') }
+    context 'when the turn is not a positive integer' do
+      let(:row) { VALID_ROW.merge('turn' => 'two') }
 
-      it { expect { validate }.to raise_error(ValidationError, "'previous_player' and 'previous_npc' must be set together") }
+      it { expect { validate }.to raise_error(ValidationError, "'turn' must be a positive integer") }
     end
   end
 end

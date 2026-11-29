@@ -24,16 +24,24 @@ RSpec.describe Validation do
       tempfile.unlink
     end
 
+    let(:first) { VALID_ROW.merge('turn' => '1') }
+
     context 'when all rows are valid' do
-      let(:rows) { [VALID_ROW, VALID_ROW.merge('id' => '2')] }
+      let(:rows) { [first, VALID_ROW.merge('id' => '2')] }
 
       it { is_expected.to be_empty }
     end
 
     context 'when rows fail' do
-      let(:rows) { [VALID_ROW, VALID_ROW.merge('action' => 'steal'), VALID_ROW.merge('input' => '')] }
+      let(:rows) { [first, VALID_ROW.merge('action' => 'steal'), VALID_ROW.merge('input' => '', 'turn' => '3')] }
 
       it { is_expected.to contain_exactly("Row 3: Invalid action 'steal'", "Row 4: Missing 'input'") }
+    end
+
+    context 'when a dialogue skips a turn' do
+      let(:rows) { [first, VALID_ROW.merge('turn' => '3')] }
+
+      it { is_expected.to contain_exactly('Row 3: Turn 3 does not follow turn 2') }
     end
 
     context 'when the CSV has no rows' do

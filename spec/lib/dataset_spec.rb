@@ -6,59 +6,51 @@ require 'tempfile'
 
 RSpec.describe Dataset do
   describe '#each' do
-    subject(:dataset) { described_class.new(tempfile.path) }
+    subject(:rows) { described_class.new(tempfile.path).to_a }
 
     let(:tempfile) { Tempfile.new(['test', '.csv']) }
+
+    before do
+      tempfile.write(csv_content)
+      tempfile.rewind
+    end
 
     after do
       tempfile.close
       tempfile.unlink
     end
 
-    context 'when CSV has multiple rows' do
-      before do
-        csv_content = <<~CSV
-          id,item_name,relationship,input
-          1,Sword,allied,Buy
-          2,Shield,hostile,Buy
+    context 'when CSV has two turns of one dialogue' do
+      let(:csv_content) do
+        <<~CSV
+          id,dialogue,turn,input,message
+          1,1,1,多少錢？,這把要100金幣。
+          2,1,2,80金幣可以嗎？,90金幣吧。
         CSV
-        tempfile.write(csv_content)
-        tempfile.rewind
       end
 
-      it 'is expected to iterate through all rows' do
-        rows = []
-        dataset.each { |row| rows << row }
-        expect(rows.size).to eq(2)
+      it { expect(rows.size).to eq(2) }
+      it { expect(rows).to all(be_a(CSV::Row)) }
+      it { expect(rows[0].fields('previous_player', 'previous_npc')).to eq([nil, nil]) }
+      it { expect(rows[1].fields('previous_player', 'previous_npc')).to eq(['多少錢？', '這把要100金幣。']) }
+    end
+
+    context 'when the earlier turn belongs to another dialogue' do
+      let(:csv_content) do
+        <<~CSV
+          id,dialogue,turn,input,message
+          1,1,1,多少錢？,這把要100金幣。
+          2,2,2,80金幣可以嗎？,90金幣吧。
+        CSV
       end
 
-      it 'is expected to provide CSV::Row objects' do
-        dataset.each do |row|
-          expect(row).to be_a(CSV::Row)
-        end
-      end
-
-      it 'is expected to have access to columns by name' do
-        dataset.each do |row|
-          expect(row['item_name']).not_to be_nil
-        end
-      end
+      it { expect(rows[1]['previous_player']).to be_nil }
     end
 
     context 'when CSV is empty' do
-      before do
-        csv_content = <<~CSV
-          id,item_name,relationship,input
-        CSV
-        tempfile.write(csv_content)
-        tempfile.rewind
-      end
+      let(:csv_content) { "id,dialogue,turn,input,message\n" }
 
-      it 'is expected to not iterate' do
-        rows = []
-        dataset.each { |row| rows << row }
-        expect(rows).to be_empty
-      end
+      it { is_expected.to be_empty }
     end
   end
 end
