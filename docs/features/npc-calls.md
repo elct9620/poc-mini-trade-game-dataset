@@ -196,6 +196,7 @@ The note says what the player's line does in a few words, without a subject, so 
 | Length  | At most 20 characters, a slot counting as one      |
 | Slots   | `{item}` and the turn's variables only             |
 | Numbers | None, in digits or Chinese numerals                |
+| Currency | None; the note never names it                     |
 
 ## Render Call
 
@@ -318,6 +319,8 @@ A row of `train.csv`, `validation.csv`, or `test.csv` is one bargaining turn. Ro
 | `Threat must have attitude 'severe'`                | A threat with another attitude     |
 | `Message number {n} is neither the price nor the offer` | A number no slot can hold      |
 | `Note must not hold numbers`                        | A digit or Chinese numeral in a note |
+| `Note must not name the currency`                   | The row's currency in a note       |
+| `Note must be at most 20 characters`                | A note over the length limit       |
 | `Turn {n} does not follow turn {n-1}`               | A gap in a dialogue's turns        |
 
 Required columns are all but `vars`, `offer`, `topic`, `subject`, `action_price`, and `info`.

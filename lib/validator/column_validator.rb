@@ -12,7 +12,7 @@ module Validator
   # - {docs/features/npc-calls.md}[docs/features/npc-calls.md]
   ##
   class ColumnValidator < BaseValidator
-    REQUIRED = %w[id dialogue turn item_name relationship currency price input intent attitude action message].freeze
+    REQUIRED = %w[id dialogue turn item_name relationship currency price input intent attitude note action message].freeze
     NUMBERS = %w[dialogue turn price offer action_price].freeze
 
     # Validates the row's columns.
