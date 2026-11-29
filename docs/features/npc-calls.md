@@ -195,6 +195,7 @@ The note says what the player's line does in a few words, without a subject, so 
 |---------|----------------------------------------------------|
 | Length  | At most 20 characters, a slot counting as one      |
 | Slots   | `{item}` and the turn's variables only             |
+| Names   | Registered names as slots; an unregistered one as 某個陌生人 or 某個陌生地點 |
 | Numbers | None, in digits or Chinese numerals                |
 | Currency | None; the note never names it                     |
 
