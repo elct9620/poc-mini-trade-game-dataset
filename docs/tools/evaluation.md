@@ -100,6 +100,20 @@ A recall row is asked twice, with its history and with `history: none`. `history
 
 A high rate shows the model reads history. A render change is not yet a correct change, so read the two messages in the report.
 
+### Learning Slices
+
+Each row is tagged with the learning points it exercises, and the summary repeats every metric per slice. An aggregate rate hides a point the model rarely practised, so a slice shows where to add data.
+
+| Slice family | Tags a row by                                        |
+|--------------|------------------------------------------------------|
+| Labels       | `intent:*`, `attitude:*`, `topic:*`                  |
+| Offer        | `offer:digits`, `offer:numerals`, `offer:no-unit`, `offer:first-turn` |
+| Subject      | `subject:registered`, `subject:unregistered`, `subject:unnamed` |
+| Context      | `history:none`, `history:some`, `history:long`, `line:short`, `recall:*` |
+| Render       | `cell:action/emotion`, `relationship:*`, `info:*`, `slot:*` |
+
+A slice's lower bound is only as good as its row count; read a slice with few rows as a hint, not a result.
+
 ### Simplified Characters
 
 `lib/evaluation/simplified_characters.tsv` lists simplified-only characters and their Taiwan forms, derived from OpenCC. A game converts the one-to-one entries after decoding.
@@ -144,3 +158,4 @@ The tool is complete when these hold:
 4. `price_said` and `currency_own` report their own totals.
 5. An unreachable endpoint or a failed response prints an error and exits with code 1.
 6. A recall row reports `history_used` on the call it names, and nil on the other.
+7. The summary gives every metric per learning slice with the slice's row count.

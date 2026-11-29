@@ -6,6 +6,7 @@ require_relative '../npc_prompt'
 require_relative '../npc_schema'
 require_relative '../variables'
 require_relative 'judge'
+require_relative 'slices'
 require_relative 'summary'
 
 ##
@@ -42,7 +43,7 @@ class Evaluation
       (extract, render), latency = timed { [ask(:extract, row, currency, names), ask(:render, row, currency, names)] }
       result = { 'id' => row['id'], 'currency' => currency, 'extract_reply' => extract, 'render_reply' => render,
                  'extract' => Judge.extract(row, extract), 'render' => Judge.render(row, render, currency, names),
-                 'latency' => latency }
+                 'latency' => latency, 'slices' => Slices.of(row) }
       recall(result, row, currency, names)
     end
   end

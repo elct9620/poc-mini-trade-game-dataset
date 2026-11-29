@@ -5,6 +5,7 @@ class Evaluation
   # = Evaluation::Summary
   # Turns per-row results into each metric's rate, 95% Wilson lower bound, and the rows it counts,
   # so a release gate can read the lower bound and a small sample cannot pass on luck.
+  # The same metrics are given per slice, one per learning point a row exercises.
   #
   # == Reference
   # - {docs/tools/evaluation.md}[docs/tools/evaluation.md]
@@ -22,8 +23,19 @@ class Evaluation
         'extract' => metrics(results.map { |result| result['extract'] }),
         'render' => metrics(results.map { |result| result['render'] }),
         'latency_mean' => latencies.empty? ? 0.0 : (latencies.sum / latencies.size).round(3),
-        'latency_p95' => latencies.empty? ? 0.0 : latencies[(0.95 * (latencies.size - 1)).ceil].round(3)
+        'latency_p95' => latencies.empty? ? 0.0 : latencies[(0.95 * (latencies.size - 1)).ceil].round(3),
+        'slices' => slices(results)
       }
+    end
+
+    # Returns each slice's row count and both calls' metrics over its rows, slices sorted by name.
+    def slices(results)
+      names = results.flat_map { |result| Array(result['slices']) }.uniq.sort
+      names.to_h do |name|
+        rows = results.select { |result| Array(result['slices']).include?(name) }
+        [name, { 'rows' => rows.size, 'extract' => metrics(rows.map { |row| row['extract'] }),
+                 'render' => metrics(rows.map { |row| row['render'] }) }]
+      end
     end
 
     # Returns the 95% Wilson score lower bound of successes out of total.
@@ -47,6 +59,6 @@ class Evaluation
       end
     end
 
-    private_class_method :metrics
+    private_class_method :metrics, :slices
   end
 end

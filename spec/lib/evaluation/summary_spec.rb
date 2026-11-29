@@ -9,8 +9,10 @@ RSpec.describe Evaluation::Summary do
 
     let(:results) do
       [
-        { 'extract' => { 'intent_match' => true }, 'render' => { 'price_said' => true }, 'latency' => 0.2 },
-        { 'extract' => { 'intent_match' => false }, 'render' => { 'price_said' => nil }, 'latency' => 0.4 }
+        { 'extract' => { 'intent_match' => true }, 'render' => { 'price_said' => true }, 'latency' => 0.2,
+          'slices' => %w[intent:offer offer:digits] },
+        { 'extract' => { 'intent_match' => false }, 'render' => { 'price_said' => nil }, 'latency' => 0.4,
+          'slices' => %w[intent:offer] }
       ]
     end
 
@@ -24,10 +26,15 @@ RSpec.describe Evaluation::Summary do
     it { expect(summary['latency_mean']).to eq(0.3) }
     it { expect(summary['latency_p95']).to eq(0.4) }
 
+    it 'is expected to score each slice over its own rows' do
+      expect(summary['slices']['intent:offer']).to include('rows' => 2)
+      expect(summary['slices']['offer:digits']['extract']['intent_match']).to include('rate' => 1.0, 'total' => 1)
+    end
+
     context 'when there are no results' do
       let(:results) { [] }
 
-      it { is_expected.to include('total' => 0, 'latency_mean' => 0.0) }
+      it { is_expected.to include('total' => 0, 'latency_mean' => 0.0, 'slices' => {}) }
     end
   end
 
