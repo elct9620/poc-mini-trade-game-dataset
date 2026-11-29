@@ -6,7 +6,8 @@ require_relative 'base_validator'
 module Validator
   ##
   # = TurnValidator
-  # Validates that a later turn follows an earlier turn of its dialogue, so its previous turn and history exist.
+  # Validates that a later turn follows an earlier turn of its dialogue, so its previous turn and history exist,
+  # and that a recall row has a turn older than the previous one for its history to hold.
   # Reads the previous turn the Dataset attaches to each row.
   #
   # == Reference
@@ -21,6 +22,9 @@ module Validator
       if turn > 1 && row['previous_player'].nil?
         raise ValidationError, "Turn #{turn} does not follow turn #{turn - 1}"
       end
+      recall = row['recall'].to_s
+      raise ValidationError, "Invalid recall '#{recall}'" unless ['', 'yes'].include?(recall)
+      raise ValidationError, 'Recall needs a turn before the previous one' if recall == 'yes' && turn < 3
 
       true
     end

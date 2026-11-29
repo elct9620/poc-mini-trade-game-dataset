@@ -20,6 +20,7 @@ The contract for both calls — prompt layout, fields, row columns, currency swa
 - `input`: the player's line
 - `intent` (`offer`, `haggle`, `chat`, `threat`, `inquire`), `attitude` (`polite`, `plain`, `mild`, `severe`), `offer`, `topic` (`self`, `people`, `place`, `news`, `trade`), `subject`, `note`: the extract reply
 - `action` (`sell`, `counter`, `leave`, `talk`), `action_price`, `info`: the game's decision given to render
+- `recall`: `yes` when the label or reply depends on a turn older than the previous one; its history is never cut
 - `message`: the render reply
 
 Emotion is not stored; conversion maps attitude to emotion by the table in the contract. Text keeps literal values and names; conversion turns them into slots.

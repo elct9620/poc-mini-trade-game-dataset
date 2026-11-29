@@ -195,9 +195,11 @@ The note says what the player's line does in a few words, without a subject, so 
 |---------|----------------------------------------------------|
 | Length  | At most 20 characters, a slot counting as one      |
 | Slots   | `{item}` and the turn's variables only             |
-| Names   | Registered names as slots; an unregistered one as 某個陌生人 or 某個陌生地點 |
+| Names   | Registered names only, as slots                    |
 | Numbers | None, in digits or Chinese numerals                |
 | Currency | None; the note never names it                     |
+
+A name the game never registered is written 某個陌生人 or 某個陌生地點, so whatever the player typed never persists through history.
 
 ## Render Call
 
@@ -298,6 +300,7 @@ A row of `train.csv`, `validation.csv`, or `test.csv` is one bargaining turn. Ro
 | `action`          | Render `action`                        |
 | `action_price`    | Render `price`                         |
 | `info`            | Render `info`                          |
+| `recall`          | `yes` when the reply depends on history |
 | `message`         | Render reply                           |
 
 `vars` lists `id=name` pairs separated by `;`, such as `person1=鐵匠老吳;place1=東街`. Emotion is not stored; the emotion table derives it.
@@ -323,8 +326,9 @@ A row of `train.csv`, `validation.csv`, or `test.csv` is one bargaining turn. Ro
 | `Note must not name the currency`                   | The row's currency in a note       |
 | `Note must be at most 20 characters`                | A note over the length limit       |
 | `Turn {n} does not follow turn {n-1}`               | A gap in a dialogue's turns        |
+| `Recall needs a turn before the previous one`       | A recall row before turn 3         |
 
-Required columns are all but `vars`, `offer`, `topic`, `subject`, `action_price`, and `info`.
+Required columns are all but `vars`, `offer`, `topic`, `subject`, `action_price`, `info`, and `recall`.
 
 ### Emotion Table
 
@@ -353,10 +357,12 @@ Every occurrence of the row's currency or a registered name in its line and prev
 
 A training sample keeps a random number of its history entries, from none to all, dropping the oldest first. The model therefore meets every length and a truncated history, whatever limit a game picks.
 
-| Split          | History entries kept        |
-|----------------|-----------------------------|
-| Train          | Random, 0 to 8, oldest dropped |
-| Validation, test | All, up to 8              |
+| Row               | Train                          | Validation, test |
+|-------------------|--------------------------------|------------------|
+| `recall` empty    | Random, 0 to 8, oldest dropped | All, up to 8     |
+| `recall` is `yes` | All, up to 8                   | All, up to 8     |
+
+A recall row's label or reply depends on a turn older than the previous one, so cutting its history would teach a guess. Its turn therefore stays in every sample, and evaluation can drop it on purpose to see whether the reply changes.
 
 ## Rebalancing
 
