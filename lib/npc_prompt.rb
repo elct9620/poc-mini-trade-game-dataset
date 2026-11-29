@@ -17,6 +17,8 @@ module NpcPrompt
   EMOTION = { 'polite' => 'pleased', 'plain' => 'neutral', 'mild' => 'annoyed', 'severe' => 'angry' }.freeze
   # The most history entries a prompt carries; a game may keep fewer.
   HISTORY_LIMIT = 8
+  # The characters of a person's name the player may use alone, as 老泰 for 漁夫老泰.
+  SHORT_NAME = 2
 
   module_function
 
@@ -87,10 +89,17 @@ module NpcPrompt
   end
 
   # Returns a lambda that rewrites the row's currency and registered names into the sample's, all in one pass,
-  # so a name swapped in is never swapped again.
+  # so a name swapped in is never swapped again. A person is also named by a short form, the name's last two
+  # characters (老泰 for 漁夫老泰), which becomes the swapped name's short form; a place keeps its full name only,
+  # since its last characters are often a common noun such as 市集.
   def swapper(row, currency, names)
     registered = Variables.parse(row['vars'])
     map = registered.to_h { |id, name| [name, names.fetch(id, name)] }
+    registered.each do |id, name|
+      next unless id.start_with?('person') && name.size > SHORT_NAME
+
+      map[name[-SHORT_NAME..]] ||= names.fetch(id, name)[-SHORT_NAME..]
+    end
     map[row['currency']] = currency unless row['currency'].to_s.empty?
     pattern = Regexp.union(map.keys.sort_by { |word| -word.size })
     ->(text) { map.empty? ? text.to_s : text.to_s.gsub(pattern) { |word| map.fetch(word) } }

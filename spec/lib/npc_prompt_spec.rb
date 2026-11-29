@@ -67,6 +67,12 @@ RSpec.describe NpcPrompt do
       end
     end
 
+    context 'when the line names a registered person by a short form' do
+      subject(:messages) { described_class.extract(inquiry.merge('input' => '老吳還在嗎？'), '銀幣', names: names) }
+
+      it { expect(messages[1]['content']).to eq('阿月還在嗎？') }
+    end
+
     context 'when the history keeps only the newest entry' do
       subject(:messages) { described_class.extract(inquiry, '銀幣', history: 1) }
 

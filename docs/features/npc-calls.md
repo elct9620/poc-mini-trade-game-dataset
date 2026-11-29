@@ -351,7 +351,7 @@ Conversion swaps the currency and every registered name for one drawn from the s
 | Train | 靈石 銀兩 代幣 寶石 點數         |                          |
 | Test  | 信用點 星幣 能量幣                | Test pool of each kind   |
 
-Every occurrence of the row's currency or a registered name in its line and previous turn becomes the swapped value; replies write slots instead. Validation uses the test pools too, so checkpoint selection rewards the same skill.
+Every occurrence of the row's currency or a registered name in its line and previous turn becomes the swapped value; replies write slots instead. A person named by the last two characters of the name, as 老泰 for 漁夫老泰, takes the swapped name's last two characters; places swap only in full. Validation uses the test pools too, so checkpoint selection rewards the same skill.
 
 ## History Sampling
 
