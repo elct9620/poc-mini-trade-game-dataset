@@ -2,37 +2,87 @@
 
 ##
 # = NpcSchema
-# JSON schemas of the extract and render replies. The game sends them as response_format,
-# so decoding cannot leave the reply's shape, and evaluation sends the same ones.
+# Builds the JSON schemas of the extract and render replies for a turn's registered variables. The game sends
+# them as response_format, so decoding cannot leave the reply's shape, and evaluation builds the same ones.
 #
 # == Reference
 # - {docs/features/npc-calls.md}[docs/features/npc-calls.md]
 ##
 module NpcSchema
-  # Slots the game fills in a render message; the model writes no number or currency word itself.
-  SLOTS = %w[{price} {offer} {currency}].freeze
+  # Slots the game fills in a render message; the model writes no number, currency word, or item name itself.
+  MESSAGE_SLOTS = %w[{price} {offer} {currency} {item}].freeze
+  NOTE_SLOTS = %w[{item}].freeze
 
-  # Characters a message may use besides slots: CJK ideographs and full-width punctuation. Digits are left out,
+  # Characters text may use besides slots: CJK ideographs and full-width punctuation. Digits are left out,
   # so a number can only come from a slot, and the foreign-script fragments a small model drifts into cannot appear.
   MESSAGE_CHARACTERS = "一-鿿，。、！？：；「」『』（）…—～"
-  SLOT_ALTERNATION = SLOTS.map { |slot| Regexp.escape(slot) }.join('|')
-  MESSAGE_PATTERN = /\A([#{MESSAGE_CHARACTERS}]|#{SLOT_ALTERNATION})+\z/
+  ATTITUDES = %w[polite plain mild severe].freeze
+  TOPICS = { named: %w[people place], unnamed: %w[self news trade] }.freeze
+  NULL = { 'type' => 'null' }.freeze
 
-  EXTRACT = {
-    'type' => 'object',
-    'properties' => {
-      'intent' => { 'type' => 'string', 'enum' => %w[offer haggle chat threat] },
-      'attitude' => { 'type' => 'string', 'enum' => %w[polite plain mild severe] },
-      'offer' => { 'anyOf' => [{ 'type' => 'integer', 'minimum' => 1 }, { 'type' => 'null' }] }
-    },
-    'required' => %w[intent attitude offer]
-  }.freeze
+  module_function
 
-  RENDER = {
-    'type' => 'object',
-    'properties' => {
-      'message' => { 'type' => 'string', 'pattern' => "^([#{MESSAGE_CHARACTERS}]|#{SLOT_ALTERNATION})+$" }
-    },
-    'required' => %w[message]
-  }.freeze
+  # Returns the extract reply schema. Each branch is one intent's shape, with the same fields in the same order,
+  # so only an inquiry carries a topic, only a people or place inquiry names a variable, and a threat is severe.
+  def extract(ids = [])
+    subjects = { 'anyOf' => [{ 'type' => 'string', 'enum' => ids }, NULL] }
+    subjects = NULL if ids.empty?
+    note = text(NOTE_SLOTS + slots(ids))
+    {
+      'anyOf' => [
+        branch('inquire', ATTITUDES, NULL, { 'type' => 'string', 'enum' => TOPICS[:named] }, subjects, note),
+        branch('inquire', ATTITUDES, NULL, { 'type' => 'string', 'enum' => TOPICS[:unnamed] }, NULL, note),
+        branch('offer', ATTITUDES, { 'type' => 'integer', 'minimum' => 1 }, NULL, NULL, note),
+        branch('threat', %w[severe], NULL, NULL, NULL, note),
+        branch(%w[haggle chat], ATTITUDES, NULL, NULL, NULL, note)
+      ]
+    }
+  end
+
+  # Returns the render reply schema: a message of message characters and the turn's slots.
+  def render(ids = [])
+    {
+      'type' => 'object',
+      'properties' => { 'message' => text(MESSAGE_SLOTS + slots(ids)) },
+      'required' => %w[message],
+      'additionalProperties' => false
+    }
+  end
+
+  # Returns the Regexp a whole message must match for the turn's variables.
+  def message_pattern(ids = [])
+    /\A#{body(MESSAGE_SLOTS + slots(ids))}\z/
+  end
+
+  # Returns the Regexp a whole note must match for the turn's variables.
+  def note_pattern(ids = [])
+    /\A#{body(NOTE_SLOTS + slots(ids))}\z/
+  end
+
+  def branch(intent, attitudes, offer, topic, subject, note)
+    {
+      'type' => 'object',
+      'properties' => {
+        'intent' => intent.is_a?(Array) ? { 'type' => 'string', 'enum' => intent } : { 'const' => intent },
+        'attitude' => { 'type' => 'string', 'enum' => attitudes },
+        'offer' => offer, 'topic' => topic, 'subject' => subject, 'note' => note
+      },
+      'required' => %w[intent attitude offer topic subject note],
+      'additionalProperties' => false
+    }
+  end
+
+  def text(slot_list)
+    { 'type' => 'string', 'pattern' => "^#{body(slot_list)}$" }
+  end
+
+  def body(slot_list)
+    "([#{MESSAGE_CHARACTERS}]|#{slot_list.map { |slot| Regexp.escape(slot) }.join('|')})+"
+  end
+
+  def slots(ids)
+    ids.map { |id| "{#{id}}" }
+  end
+
+  private_class_method :branch, :text, :body, :slots
 end

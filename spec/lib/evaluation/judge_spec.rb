@@ -12,9 +12,35 @@ RSpec.describe Evaluation::Judge do
     let(:row) { VALID_ROW }
 
     context 'when every field matches' do
-      let(:reply) { '{"intent":"offer","attitude":"plain","offer":3619}' }
+      let(:reply) { '{"intent":"offer","attitude":"plain","offer":3619,"topic":null,"subject":null,"note":"出價，說只有這麼多"}' }
 
-      it { is_expected.to eq('json_valid' => true, 'intent_match' => true, 'attitude_match' => true, 'offer_match' => true, 'extract_match' => true) }
+      it 'is expected to pass every check' do
+        expect(checks).to eq('json_valid' => true, 'intent_match' => true, 'attitude_match' => true, 'offer_match' => true,
+                             'extract_match' => true, 'topic_match' => true, 'subject_match' => true, 'note_clean' => true)
+      end
+    end
+
+    context 'when an inquiry names another registered person' do
+      let(:row) { VALID_ROW.merge('intent' => 'inquire', 'offer' => '', 'topic' => 'people', 'subject' => 'person1', 'vars' => 'person1=老吳;person2=阿月') }
+      let(:reply) { '{"intent":"inquire","attitude":"plain","offer":null,"topic":"people","subject":"person2","note":"問{person2}在哪"}' }
+
+      it { is_expected.to include('extract_match' => true, 'topic_match' => true, 'subject_match' => false, 'note_clean' => true) }
+    end
+
+    context 'when the note writes a number or runs long' do
+      let(:reply) { %({"intent":"offer","attitude":"plain","offer":3619,"topic":null,"subject":null,"note":"#{note}"}) }
+
+      context 'with digits' do
+        let(:note) { '出價3619' }
+
+        it { is_expected.to include('note_clean' => false) }
+      end
+
+      context 'with more than twenty characters' do
+        let(:note) { '出價並且說只有這麼多錢了真的不能再多了拜託拜託' }
+
+        it { is_expected.to include('note_clean' => false) }
+      end
     end
 
     context 'when the attitude differs' do
@@ -44,6 +70,31 @@ RSpec.describe Evaluation::Judge do
     end
   end
 
+  describe '.history_used' do
+    let(:row) { VALID_ROW.merge('recall' => recall) }
+    let(:with) { '{"intent":"inquire","topic":"people","subject":"person1","note":"問他"}' }
+
+    context 'when an extract recall row loses its subject without history' do
+      let(:recall) { 'extract' }
+
+      it { expect(described_class.history_used(row, 'extract', with, with.sub('"person1"', 'null'))).to be(true) }
+      it { expect(described_class.history_used(row, 'extract', with, with.sub('問他', '問人'))).to be(false) }
+      it { expect(described_class.history_used(row, 'render', 'a', 'b')).to be_nil }
+    end
+
+    context 'when a render recall row changes its message' do
+      let(:recall) { 'render' }
+
+      it { expect(described_class.history_used(row, 'render', '{"message":"剛說過了"}', '{"message":"在東街"}')).to be(true) }
+    end
+
+    context 'when the row is not a recall row' do
+      let(:recall) { '' }
+
+      it { expect(described_class.history_used(row, 'extract', with, with)).to be_nil }
+    end
+  end
+
   describe '.render' do
     subject(:checks) { described_class.render(row, JSON.generate('message' => message), '星幣') }
 
@@ -54,7 +105,8 @@ RSpec.describe Evaluation::Judge do
 
       it 'is expected to pass every check and name no currency itself' do
         expect(checks).to eq('json_valid' => true, 'message_clean' => true, 'message_traditional' => true,
-                             'currency_foreign' => false, 'price_said' => true, 'currency_own' => true)
+                             'currency_foreign' => false, 'price_said' => true, 'currency_own' => true,
+                             'name_said' => nil, 'name_foreign' => false)
       end
     end
 
@@ -93,6 +145,26 @@ RSpec.describe Evaluation::Judge do
       let(:message) { '慢走。' }
 
       it { is_expected.to include('price_said' => nil, 'currency_own' => nil) }
+    end
+
+    context 'when the reference names a registered person' do
+      subject(:checks) { described_class.render(row, JSON.generate('message' => message), '星幣', { 'person1' => '藥師阿月' }) }
+
+      let(:row) do
+        VALID_ROW.merge('vars' => 'person1=鐵匠老吳', 'action' => 'talk', 'action_price' => '', 'message' => '鐵匠老吳搬走了。')
+      end
+
+      context 'with the slot' do
+        let(:message) { '{person1}搬走了。' }
+
+        it { is_expected.to include('message_clean' => true, 'name_said' => true, 'name_foreign' => false) }
+      end
+
+      context 'with the sample name written out' do
+        let(:message) { '藥師阿月搬走了。' }
+
+        it { is_expected.to include('name_said' => false, 'name_foreign' => true) }
+      end
     end
 
     context 'when the reply is not a JSON object' do

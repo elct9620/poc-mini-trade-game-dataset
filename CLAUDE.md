@@ -20,7 +20,7 @@ The contract for both calls — prompt layout, fields, row columns, currency swa
 - `input`: the player's line
 - `intent` (`offer`, `haggle`, `chat`, `threat`, `inquire`), `attitude` (`polite`, `plain`, `mild`, `severe`), `offer`, `topic` (`self`, `people`, `place`, `news`, `trade`), `subject`, `note`: the extract reply
 - `action` (`sell`, `counter`, `leave`, `talk`), `action_price`, `info`: the game's decision given to render
-- `recall`: `yes` when the label or reply depends on a turn older than the previous one; its history is never cut
+- `recall`: `extract` or `render` when that call's answer depends on a turn older than the previous one; its history is never cut
 - `message`: the render reply
 
 Emotion is not stored; conversion maps attitude to emotion by the table in the contract. Text keeps literal values and names; conversion turns them into slots.
@@ -39,7 +39,10 @@ Emotion is not stored; conversion maps attitude to emotion by the table in the c
     |- validator/            # Row validators
     |- conversion.rb         # Conversion use case
     |- npc_prompt.rb         # Messages of the extract and render calls
-    |- npc_schema.rb         # Reply schemas of both calls
+    |- npc_schema.rb         # Reply schemas of both calls, built per turn
+    |- slots.rb              # Values and names into the slots the model writes
+    |- variables.rb          # A row's registered people and places
+    |- names.rb              # Train and test name pools
     |- currency.rb           # Train and test currencies
     |- rebalancing.rb        # Cell caps and copies for training
     |- evaluation/           # Model evaluation tool (not part of the dataset)

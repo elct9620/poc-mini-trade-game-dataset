@@ -14,6 +14,8 @@ module Validator
   # - {docs/features/npc-calls.md}[docs/features/npc-calls.md]
   ##
   class TurnValidator < BaseValidator
+    RECALLS = ['', 'extract', 'render'].freeze
+
     # Validates the row's place in its dialogue.
     #
     # Returns true if valid, raises ValidationError if invalid.
@@ -23,8 +25,8 @@ module Validator
         raise ValidationError, "Turn #{turn} does not follow turn #{turn - 1}"
       end
       recall = row['recall'].to_s
-      raise ValidationError, "Invalid recall '#{recall}'" unless ['', 'yes'].include?(recall)
-      raise ValidationError, 'Recall needs a turn before the previous one' if recall == 'yes' && turn < 3
+      raise ValidationError, "Invalid recall '#{recall}'" unless RECALLS.include?(recall)
+      raise ValidationError, 'Recall needs a turn before the previous one' if !recall.empty? && turn < 3
 
       true
     end

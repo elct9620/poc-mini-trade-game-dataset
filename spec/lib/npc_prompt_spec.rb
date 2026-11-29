@@ -8,6 +8,19 @@ require_relative '../../lib/npc_prompt'
 RSpec.describe NpcPrompt do
   let(:shared) { "# World\ncurrency: 銀幣\n# NPC\nrole: merchant\n" }
 
+  let(:inquiry) do
+    VALID_ROW.merge('intent' => 'inquire', 'offer' => '', 'topic' => 'people', 'subject' => 'person1', 'attitude' => 'polite',
+                    'vars' => 'person1=鐵匠老吳;place1=東街', 'input' => '請問鐵匠老吳還在東街嗎？', 'note' => '問鐵匠老吳在不在東街',
+                    'info' => '鐵匠老吳搬去東街了', 'action' => 'talk', 'action_price' => '', 'message' => '鐵匠老吳搬去東街了喔。',
+                    'previous_npc' => '鐵匠老吳的手藝不錯。',
+                    'history' => [{ 'intent' => 'haggle', 'topic' => nil, 'attitude' => 'plain', 'note' => '問林語豎琴價格',
+                                    'action' => 'counter', 'info' => nil, 'item_name' => '林語豎琴', 'vars' => 'person1=鐵匠老吳' },
+                                  { 'intent' => 'inquire', 'topic' => 'place', 'attitude' => 'plain', 'note' => '問東街怎麼走',
+                                    'action' => 'talk', 'info' => '東街在北門旁', 'item_name' => '林語豎琴',
+                                    'vars' => 'person1=鐵匠老吳;place1=東街' }])
+  end
+  let(:names) { { 'person1' => '藥師阿月', 'place1' => '舊港' } }
+
   describe '.extract' do
     subject(:messages) { described_class.extract(row, '銀幣') }
 
@@ -17,24 +30,54 @@ RSpec.describe NpcPrompt do
 
     it 'is expected to put the task and turn after the shared sections' do
       expect(messages[0]['content']).to eq(
-        "#{shared}# Task\nextract\n# Turn\nitem: 林語豎琴\nprice: 5170\n" \
+        "#{shared}# Task\nextract\n# Turn\nitem: 林語豎琴\nprice: 5170\nvars: none\nhistory: none\n" \
         "previous_player: 想問問價錢。\nprevious_npc: 這把要5170銀幣。"
       )
     end
 
     it { expect(messages[1]['content']).to eq('我只有3619銀幣，你能不能算我？') }
-    it { expect(JSON.parse(messages[2]['content'])).to eq('intent' => 'offer', 'attitude' => 'plain', 'offer' => 3619) }
 
-    context 'when the turn is the first of a negotiation' do
-      let(:row) { VALID_ROW.merge('previous_player' => '', 'previous_npc' => '') }
-
-      it { expect(messages[0]['content']).to end_with("price: 5170\nprevious: none") }
+    it 'is expected to reply with the labels and the note' do
+      expect(JSON.parse(messages[2]['content'])).to eq('intent' => 'offer', 'attitude' => 'plain', 'offer' => 3619,
+                                                       'topic' => nil, 'subject' => nil, 'note' => '出價，說只有這麼多')
     end
 
-    context 'when the line names no price' do
-      let(:row) { VALID_ROW.merge('intent' => 'chat', 'offer' => '') }
+    context 'when the turn is the first of a negotiation' do
+      let(:row) { VALID_ROW.merge('previous_player' => nil, 'previous_npc' => nil) }
 
-      it { expect(JSON.parse(messages[2]['content'])['offer']).to be_nil }
+      it { expect(messages[0]['content']).to end_with("history: none\nprevious: none") }
+    end
+
+    context 'when an inquiry names registered people in a sample with swapped names' do
+      subject(:messages) { described_class.extract(inquiry, '銀幣', names: names) }
+
+      it 'is expected to list the swapped names and the history in slots' do
+        expect(messages[0]['content']).to include(
+          "vars:\n- person1: 藥師阿月\n- place1: 舊港\nhistory:\n- haggle plain 問{item}價格 → counter\n" \
+          "- inquire/place plain 問{place1}怎麼走 → talk：{place1}在北門旁\n"
+        )
+      end
+
+      it { expect(messages[0]['content']).to include('previous_npc: 藥師阿月的手藝不錯。') }
+      it { expect(messages[1]['content']).to eq('請問藥師阿月還在舊港嗎？') }
+
+      it 'is expected to reply with the topic, the subject, and a slotted note' do
+        expect(JSON.parse(messages[2]['content'])).to include('topic' => 'people', 'subject' => 'person1',
+                                                              'note' => '問{person1}在不在{place1}')
+      end
+    end
+
+    context 'when the history keeps only the newest entry' do
+      subject(:messages) { described_class.extract(inquiry, '銀幣', history: 1) }
+
+      it { expect(messages[0]['content']).to include("history:\n- inquire/place plain 問{place1}怎麼走") }
+      it { expect(messages[0]['content']).not_to include('counter') }
+    end
+
+    context 'when the history is cut to nothing' do
+      subject(:messages) { described_class.extract(inquiry, '銀幣', history: 0) }
+
+      it { expect(messages[0]['content']).to include('history: none') }
     end
   end
 
@@ -46,7 +89,7 @@ RSpec.describe NpcPrompt do
     it 'is expected to give the game decision as the turn' do
       expect(messages[0]['content']).to eq(
         "#{shared}# Task\nrender\n# Turn\nitem: 林語豎琴\nrelationship: allied\naction: counter\n" \
-        "price: 4606\nplayer_offer: 3619\nemotion: neutral"
+        "price: 4606\nplayer_offer: 3619\nemotion: neutral\ntopic: none\ninfo: none\nvars: none\nhistory: none"
       )
     end
 
@@ -57,27 +100,12 @@ RSpec.describe NpcPrompt do
 
       it { expect(messages[0]['content']).to include("action: leave\nprice: none\nplayer_offer: none") }
     end
-  end
 
-  describe '.slotted' do
-    subject { described_class.slotted(row) }
+    context 'when the game tells an inquiry the info it picked' do
+      let(:row) { inquiry }
 
-    context 'when the message names the player offer and the counter' do
-      let(:row) { VALID_ROW.merge('message' => '3619金幣太少了，4606金幣。') }
-
-      it { is_expected.to eq('{offer}{currency}太少了，{price}{currency}。') }
-    end
-
-    context 'when the NPC sells at the player offer' do
-      let(:row) { VALID_ROW.merge('action' => 'sell', 'action_price' => '3619', 'message' => '好，3619金幣成交。') }
-
-      it { is_expected.to eq('好，{price}{currency}成交。') }
-    end
-
-    context 'when a number contains the price' do
-      let(:row) { VALID_ROW.merge('action_price' => '46', 'offer' => '', 'message' => '4606金幣，不是46金幣。') }
-
-      it { is_expected.to eq('4606{currency}，不是{price}{currency}。') }
+      it { expect(messages[0]['content']).to include("topic: people\ninfo: {person1}搬去{place1}了\nvars:\n- person1: 鐵匠老吳") }
+      it { expect(JSON.parse(messages[2]['content'])).to eq('message' => '{person1}搬去{place1}了喔。') }
     end
   end
 

@@ -1,15 +1,19 @@
 # frozen_string_literal: true
 
 require_relative '../currency'
+require_relative '../names'
 require_relative '../npc_prompt'
+require_relative '../npc_schema'
+require_relative '../variables'
 require_relative 'judge'
 require_relative 'summary'
 
 ##
 # = Evaluation
 # Makes both NPC calls for every row of a split and checks each reply against the row.
-# Prompts use the test currencies, as a test conversion does. Uses dependency injection to accept
-# the dataset and one inference client per call, since each call sends its own reply schema.
+# Prompts use the test currencies and names with full history, as a test conversion does, and each call sends
+# the reply schema of its turn. A recall row is asked again without history, to see whether history was used.
+# Uses dependency injection to accept the dataset and one inference client per call.
 #
 # == Reference
 # - {docs/tools/evaluation.md}[docs/tools/evaluation.md]
@@ -18,7 +22,7 @@ class Evaluation
   # Creates a new Evaluation instance.
   #
   # dataset - The rows to evaluate.
-  # extract_client - An object that responds to complete(messages) for the extract call.
+  # extract_client - An object that responds to complete(messages, schema:, name:) for the extract call.
   # render_client - The same for the render call.
   # collision - true scores only rows whose line names the item, with the item's word as the currency.
   def initialize(dataset, extract_client, render_client, collision: false)
@@ -34,12 +38,12 @@ class Evaluation
   def execute
     rows.map do |row|
       currency = @collision ? Currency.collision(row) : Currency.pick(row, Currency::TEST)
-      (extract, render), latency = timed do
-        [@extract_client.complete(NpcPrompt.extract(row, currency)[0..-2]),
-         @render_client.complete(NpcPrompt.render(row, currency)[0..-2])]
-      end
-      { 'id' => row['id'], 'currency' => currency, 'extract_reply' => extract, 'render_reply' => render,
-        'extract' => Judge.extract(row, extract), 'render' => Judge.render(row, render, currency), 'latency' => latency }
+      names = Names.pick(row, Names::TEST)
+      (extract, render), latency = timed { [ask(:extract, row, currency, names), ask(:render, row, currency, names)] }
+      result = { 'id' => row['id'], 'currency' => currency, 'extract_reply' => extract, 'render_reply' => render,
+                 'extract' => Judge.extract(row, extract), 'render' => Judge.render(row, render, currency, names),
+                 'latency' => latency }
+      recall(result, row, currency, names)
     end
   end
 
@@ -53,6 +57,24 @@ class Evaluation
   def rows
     all = @dataset.map(&:to_h)
     @collision ? all.select { |row| Currency.collides?(row) } : all
+  end
+
+  def ask(call, row, currency, names, history: NpcPrompt::HISTORY_LIMIT)
+    client = call == :extract ? @extract_client : @render_client
+    messages = NpcPrompt.public_send(call, row, currency, names: names, history: history)[0..-2]
+    client.complete(messages, schema: NpcSchema.public_send(call, Variables.parse(row['vars']).keys), name: call.to_s)
+  end
+
+  # Adds history_used to the call a recall row depends on, from a second ask without history.
+  def recall(result, row, currency, names)
+    %i[extract render].each { |call| result[call.to_s]['history_used'] = nil }
+    call = row['recall'].to_s
+    return result if call.empty?
+
+    without = ask(call.to_sym, row, currency, names, history: 0)
+    result["#{call}_without_history"] = without
+    result[call]['history_used'] = Judge.history_used(row, call, result["#{call}_reply"], without)
+    result
   end
 
   def timed

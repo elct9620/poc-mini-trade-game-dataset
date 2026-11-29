@@ -27,13 +27,13 @@ RSpec.describe Validator::TurnValidator do
     end
 
     context 'when a recall row has a turn before its previous one' do
-      let(:row) { VALID_ROW.merge('turn' => '3', 'recall' => 'yes') }
+      let(:row) { VALID_ROW.merge('turn' => '3', 'recall' => 'extract') }
 
       it { is_expected.to be(true) }
     end
 
     context 'when a recall row is the second turn' do
-      let(:row) { VALID_ROW.merge('recall' => 'yes') }
+      let(:row) { VALID_ROW.merge('recall' => 'extract') }
 
       it { expect { validate }.to raise_error(ValidationError, 'Recall needs a turn before the previous one') }
     end

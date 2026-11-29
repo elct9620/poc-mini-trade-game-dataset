@@ -46,3 +46,23 @@ RSpec.describe Rebalancing do
     end
   end
 end
+
+RSpec.describe Rebalancing, '.cap' do
+  subject(:capped) { described_class.cap(samples, ->(row) { row['topic'] }, 0.4) }
+
+  let(:samples) do
+    Array.new(6) { |i| [{ 'id' => "a#{i}", 'topic' => 'self' }, i.zero? ? 0 : 1] } +
+      Array.new(2) { |i| [{ 'id' => "b#{i}", 'topic' => 'news' }, 0] } +
+      Array.new(2) { |i| [{ 'id' => "c#{i}", 'topic' => 'trade' }, 0] } +
+      [[{ 'id' => 'd', 'topic' => nil }, 0]]
+  end
+
+  it 'is expected to keep no group above its share of the counted samples' do
+    counted = capped.map { |row, _| row['topic'] }.compact
+    expect(counted.tally.values.max).to be <= 0.4 * counted.size
+  end
+
+  it { expect(capped).to include([{ 'id' => 'd', 'topic' => nil }, 0]) }
+  it { expect(capped).to include([{ 'id' => 'a0', 'topic' => 'self' }, 0]) }
+  it { expect(described_class.cap(samples.last(5), ->(row) { row['topic'] }, 0.5)).to eq(samples.last(5)) }
+end

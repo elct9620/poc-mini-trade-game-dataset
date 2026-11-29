@@ -3,6 +3,8 @@
 require 'json'
 require_relative '../currency'
 require_relative '../npc_schema'
+require_relative '../slots'
+require_relative '../variables'
 require_relative 'simplified_characters'
 
 class Evaluation
@@ -18,10 +20,13 @@ class Evaluation
     # A currency word written right after a number slot replaces the {currency} slot. Elsewhere the same word can be
     # an ordinary noun, such as 寶石 in 紅寶石軸承, so it is not counted.
     CURRENCY_AFTER_SLOT = /\{(?:price|offer)\}(?:#{KNOWN_CURRENCIES.map { |word| Regexp.escape(word) }.join('|')})/
+    VARIABLE_SLOT = /\{(?:person|place)\d+\}/
+    NOTE_LIMIT = 20
 
     module_function
 
-    # Returns the extract checks: the reply's fields against the row's columns.
+    # Returns the extract checks: the reply's fields against the row's columns. extract_match keeps to intent,
+    # attitude, and offer, so the gate stays comparable; topic, subject, and note are reported beside it.
     def extract(row, reply)
       actual = parse_object(reply)
       offer = row['offer'].to_s.empty? ? nil : Integer(row['offer'])
@@ -30,22 +35,54 @@ class Evaluation
         'attitude_match' => actual&.dig('attitude') == row['attitude'],
         'offer_match' => !actual.nil? && actual.key?('offer') && actual['offer'] == offer
       }
-      { 'json_valid' => !actual.nil? }.merge(checks).merge('extract_match' => checks.values.all?)
+      { 'json_valid' => !actual.nil? }.merge(checks).merge(
+        'extract_match' => checks.values.all?,
+        'topic_match' => !actual.nil? && actual['topic'] == presence(row['topic']),
+        'subject_match' => !actual.nil? && actual['subject'] == presence(row['subject']),
+        'note_clean' => note_clean?(row, actual&.dig('note'))
+      )
     end
 
     # Returns the render checks: the reply's message against the slots the row's reference message holds.
-    # A currency word after a number slot is foreign, since the game writes the currency through {currency}.
-    def render(row, reply, _currency)
+    # A currency word after a number slot, or a registered name written out, is foreign, since the game writes
+    # both through slots.
+    #
+    # names - The names the sample's variables took, which the message must never write itself.
+    def render(row, reply, _currency, names = {})
       message = parse_object(reply)&.dig('message')
       text = message.is_a?(String) ? message : nil
+      reference = Slots.message(row)
       {
         'json_valid' => !parse_object(reply).nil?,
-        'message_clean' => !text.nil? && NpcSchema::MESSAGE_PATTERN.match?(text),
+        'message_clean' => !text.nil? && NpcSchema.message_pattern(Variables.parse(row['vars']).keys).match?(text),
         'message_traditional' => !text.nil? && text.each_char.none? { |char| SIMPLIFIED_CHARACTERS.key?(char) },
         'currency_foreign' => text.nil? || CURRENCY_AFTER_SLOT.match?(text),
         'price_said' => row['action_price'].to_s.empty? ? nil : !text.nil? && text.include?('{price}'),
-        'currency_own' => row['message'].to_s.include?(row['currency'].to_s) ? !text.nil? && text.include?('{currency}') : nil
+        'currency_own' => row['message'].to_s.include?(row['currency'].to_s) ? !text.nil? && text.include?('{currency}') : nil,
+        'name_said' => reference.match?(VARIABLE_SLOT) ? !text.nil? && text.match?(VARIABLE_SLOT) : nil,
+        'name_foreign' => text.nil? || names.values.any? { |name| text.include?(name) }
       }
+    end
+
+    # Returns whether a recall row's answer changed when its history was taken away: the extract labels for an
+    # extract recall row, the message for a render recall row. nil for any other row or call.
+    def history_used(row, call, with_history, without_history)
+      return nil unless row['recall'].to_s == call.to_s
+
+      return with_history.to_s != without_history.to_s if call.to_s == 'render'
+
+      fields = %w[intent topic subject]
+      parse_object(with_history)&.slice(*fields) != parse_object(without_history)&.slice(*fields)
+    end
+
+    def note_clean?(row, note)
+      return false unless note.is_a?(String)
+
+      NpcSchema.note_pattern(Variables.parse(row['vars']).keys).match?(note) && note.gsub(VARIABLE_SLOT, '_').gsub('{item}', '_').size <= NOTE_LIMIT
+    end
+
+    def presence(value)
+      value.to_s.strip.empty? ? nil : value
     end
 
     def parse_object(reply)
@@ -55,6 +92,6 @@ class Evaluation
       nil
     end
 
-    private_class_method :parse_object
+    private_class_method :note_clean?, :presence, :parse_object
   end
 end

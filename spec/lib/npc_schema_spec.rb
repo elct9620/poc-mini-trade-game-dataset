@@ -1,27 +1,56 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'csv'
+require 'json'
+require_relative '../support/schema_check'
+require_relative '../support/rows'
+require_relative '../../lib/dataset'
 require_relative '../../lib/npc_schema'
 require_relative '../../lib/npc_prompt'
+require_relative '../../lib/variables'
 
 RSpec.describe NpcSchema do
-  describe 'MESSAGE_PATTERN' do
-    it { expect(NpcSchema::MESSAGE_PATTERN).to match('差太多了，{price}{currency}。') }
-    it { expect(NpcSchema::MESSAGE_PATTERN).not_to match('差太多了，4606銀幣。') }
-    it { expect(NpcSchema::MESSAGE_PATTERN).not_to match('這枚 embl850') }
+  let(:rows) { %w[train validation test].flat_map { |split| Dataset.new(File.expand_path("../../#{split}.csv", __dir__)).map(&:to_h) } }
+  let(:ids) { ->(row) { Variables.parse(row['vars']).keys } }
 
-    it 'is expected to accept every dataset message once its values are slots' do
-      rows = %w[train.csv validation.csv test.csv].flat_map { |path| CSV.read(path, headers: true).map(&:to_h) }
-      expect(rows.map { |row| NpcPrompt.slotted(row) }.reject { |message| NpcSchema::MESSAGE_PATTERN.match?(message) }).to be_empty
+  describe '.message_pattern' do
+    subject(:pattern) { described_class.message_pattern(%w[person1]) }
+
+    it { is_expected.to match('{person1}說差太多了，{price}{currency}。') }
+    it { is_expected.not_to match('{person2}說差太多了。') }
+    it { is_expected.not_to match('差太多了，4606銀幣。') }
+    it { is_expected.not_to match('這枚 embl850') }
+  end
+
+  describe '.note_pattern' do
+    subject(:pattern) { described_class.note_pattern(%w[place1]) }
+
+    it { is_expected.to match('問{place1}怎麼去') }
+    it { is_expected.not_to match('出價{offer}') }
+  end
+
+  describe '.extract' do
+    subject(:schema) { described_class.extract(%w[person1 place1]) }
+
+    let(:reply) { { 'intent' => 'inquire', 'attitude' => 'polite', 'offer' => nil, 'topic' => 'people', 'subject' => 'person1', 'note' => '問{person1}在哪' } }
+
+    it { expect(SchemaCheck.valid?(schema, reply)).to be(true) }
+    it { expect(SchemaCheck.valid?(schema, reply.merge('subject' => 'person2'))).to be(false) }
+    it { expect(SchemaCheck.valid?(schema, reply.merge('topic' => 'news'))).to be(false) }
+    it { expect(SchemaCheck.valid?(schema, reply.merge('intent' => 'chat'))).to be(false) }
+    it { expect(SchemaCheck.valid?(schema, reply.merge('intent' => 'threat', 'topic' => nil, 'subject' => nil))).to be(false) }
+    it { expect(SchemaCheck.valid?(schema, reply.merge('offer' => 3619))).to be(false) }
+
+    it 'is expected to accept every extract reply of the dataset' do
+      rejected = rows.reject { |row| SchemaCheck.valid?(described_class.extract(ids.call(row)), JSON.parse(NpcPrompt.extract(row, '銀幣')[2]['content'])) }
+      expect(rejected.map { |row| row['id'] }).to be_empty
     end
   end
 
-  describe 'EXTRACT' do
-    it { expect(NpcSchema::EXTRACT['required']).to eq(%w[intent attitude offer]) }
-  end
-
-  describe 'RENDER' do
-    it { expect(NpcSchema::RENDER['required']).to eq(%w[message]) }
+  describe '.render' do
+    it 'is expected to accept every render reply of the dataset' do
+      rejected = rows.reject { |row| SchemaCheck.valid?(described_class.render(ids.call(row)), JSON.parse(NpcPrompt.render(row, '銀幣')[2]['content'])) }
+      expect(rejected.map { |row| [row['id'], row['message']] }).to be_empty
+    end
   end
 end

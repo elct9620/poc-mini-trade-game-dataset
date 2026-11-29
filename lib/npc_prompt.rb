@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 require 'json'
+require_relative 'slots'
+require_relative 'variables'
 
 ##
 # = NpcPrompt
-# Builds the chat messages of the extract and render calls for a dataset row, in a given currency.
+# Builds the chat messages of the extract and render calls for a dataset row, in a given currency and names.
 # The World and NPC sections come first and match in both calls, so the game reuses their KV cache.
 #
 # == Reference
@@ -13,35 +15,35 @@ require 'json'
 module NpcPrompt
   ROLE = 'merchant'
   EMOTION = { 'polite' => 'pleased', 'plain' => 'neutral', 'mild' => 'annoyed', 'severe' => 'angry' }.freeze
+  # The most history entries a prompt carries; a game may keep fewer.
+  HISTORY_LIMIT = 8
 
   module_function
 
   # Returns the extract call's messages, ending with the reply the model learns.
-  def extract(row, currency)
-    swap = swapper(row, currency)
-    turn = ["item: #{row['item_name']}", "price: #{row['price']}", *previous(row, swap)]
-    reply = { 'intent' => row['intent'], 'attitude' => row['attitude'], 'offer' => integer(row['offer']) }
+  #
+  # names - The id-to-name Hash the registered names take in this sample; empty keeps the row's names.
+  # history - How many of the newest history entries to keep, at most HISTORY_LIMIT.
+  def extract(row, currency, names: {}, history: HISTORY_LIMIT)
+    swap = swapper(row, currency, names)
+    turn = ["item: #{row['item_name']}", "price: #{row['price']}", *variables(row, names), *entries(row, history),
+            *previous(row, swap)]
+    reply = { 'intent' => row['intent'], 'attitude' => row['attitude'], 'offer' => integer(row['offer']),
+              'topic' => presence(row['topic']), 'subject' => presence(row['subject']),
+              'note' => Slots.names(row['note'], row) }
     messages(system(currency, 'extract', turn), swap.call(row['input']), JSON.generate(reply))
   end
 
   # Returns the render call's messages, ending with the reply the model learns.
-  def render(row, currency)
-    swap = swapper(row, currency)
+  def render(row, currency, names: {}, history: HISTORY_LIMIT)
+    swap = swapper(row, currency, names)
+    info = presence(row['info'])
     turn = ["item: #{row['item_name']}", "relationship: #{row['relationship']}", "action: #{row['action']}",
             "price: #{integer(row['action_price']) || 'none'}", "player_offer: #{integer(row['offer']) || 'none'}",
-            "emotion: #{emotion(row)}"]
-    reply = { 'message' => slotted(row) }
+            "emotion: #{emotion(row)}", "topic: #{presence(row['topic']) || 'none'}",
+            "info: #{info ? Slots.names(info, row) : 'none'}", *variables(row, names), *entries(row, history)]
+    reply = { 'message' => Slots.message(row) }
     messages(system(currency, 'render', turn), swap.call(row['input']), JSON.generate(reply))
-  end
-
-  # Returns the row's message with its values as slots: the action price as {price}, the player's offer as {offer},
-  # and the currency word as {currency}. The price goes first, so an offer equal to the price becomes {price}.
-  def slotted(row)
-    text = row['message'].to_s
-    { 'action_price' => '{price}', 'offer' => '{offer}' }.each do |column, slot|
-      text = text.gsub(/(?<!\d)#{Regexp.escape(row[column])}(?!\d)/, slot) unless row[column].to_s.empty?
-    end
-    text.gsub(row['currency'].to_s, '{currency}')
   end
 
   # Returns the emotion the game gives render. It follows the attitude, except that a plain line reaching a sale
@@ -54,8 +56,28 @@ module NpcPrompt
     EMOTION.fetch(row['attitude'])
   end
 
+  # Returns one history entry as the game writes it: labels, note, action, and the info it gave, in slots.
+  def entry(turn)
+    labels = turn['topic'].to_s.empty? ? turn['intent'] : "#{turn['intent']}/#{turn['topic']}"
+    info = presence(turn['info'])
+    "- #{labels} #{turn['attitude']} #{Slots.names(turn['note'], turn)} → #{turn['action']}" \
+      "#{info ? "：#{Slots.names(info, turn)}" : ''}"
+  end
+
   def system(currency, task, turn)
     ['# World', "currency: #{currency}", '# NPC', "role: #{ROLE}", '# Task', task, '# Turn', *turn].join("\n")
+  end
+
+  def variables(row, names)
+    registered = Variables.parse(row['vars'])
+    return ['vars: none'] if registered.empty?
+
+    ['vars:', *registered.map { |id, name| "- #{id}: #{names.fetch(id, name)}" }]
+  end
+
+  def entries(row, keep)
+    kept = Array(row['history']).last(keep.clamp(0, HISTORY_LIMIT))
+    kept.empty? ? ['history: none'] : ['history:', *kept.map { |turn| entry(turn) }]
   end
 
   def previous(row, swap)
@@ -64,12 +86,22 @@ module NpcPrompt
     ["previous_player: #{swap.call(row['previous_player'])}", "previous_npc: #{swap.call(row['previous_npc'])}"]
   end
 
-  def swapper(row, currency)
-    ->(text) { text.to_s.gsub(row['currency'], currency) }
+  # Returns a lambda that rewrites the row's currency and registered names into the sample's, all in one pass,
+  # so a name swapped in is never swapped again.
+  def swapper(row, currency, names)
+    registered = Variables.parse(row['vars'])
+    map = registered.to_h { |id, name| [name, names.fetch(id, name)] }
+    map[row['currency']] = currency unless row['currency'].to_s.empty?
+    pattern = Regexp.union(map.keys.sort_by { |word| -word.size })
+    ->(text) { map.empty? ? text.to_s : text.to_s.gsub(pattern) { |word| map.fetch(word) } }
   end
 
   def integer(value)
     value.to_s.empty? ? nil : Integer(value)
+  end
+
+  def presence(value)
+    value.to_s.strip.empty? ? nil : value
   end
 
   def messages(system, user, assistant)
@@ -80,5 +112,5 @@ module NpcPrompt
     ]
   end
 
-  private_class_method :system, :previous, :swapper, :integer, :messages
+  private_class_method :system, :variables, :entries, :previous, :swapper, :integer, :presence, :messages
 end

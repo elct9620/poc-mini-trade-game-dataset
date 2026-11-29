@@ -7,7 +7,6 @@
 require 'json'
 require 'optparse'
 require_relative '../lib/dataset'
-require_relative '../lib/npc_schema'
 require_relative '../lib/evaluation/evaluation'
 require_relative '../lib/evaluation/inference_client'
 
@@ -35,14 +34,10 @@ unless File.exist?(file_path)
   exit 1
 end
 
-client = lambda do |name, schema|
-  format = { 'type' => 'json_schema', 'json_schema' => { 'name' => name, 'schema' => schema } } if options[:json_schema]
-  Evaluation::InferenceClient.new(options[:endpoint], response_format: format, cache_prompt: options[:cache_prompt])
-end
+client = Evaluation::InferenceClient.new(options[:endpoint], json_schema: options[:json_schema], cache_prompt: options[:cache_prompt])
 
 begin
-  results = Evaluation.new(Dataset.new(file_path), client.call('extract', NpcSchema::EXTRACT),
-                           client.call('render', NpcSchema::RENDER), collision: options[:collision]).execute
+  results = Evaluation.new(Dataset.new(file_path), client, client, collision: options[:collision]).execute
 rescue Evaluation::InferenceClient::Error, SystemCallError => e
   puts "Error: #{e.message}"
   exit 1

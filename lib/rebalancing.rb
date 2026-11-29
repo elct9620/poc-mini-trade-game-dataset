@@ -26,6 +26,29 @@ class Rebalancing
     @random = Random.new(seed)
   end
 
+  # Returns the samples with no group above share of them, dropping copies first, then rows at random.
+  #
+  # samples - Pairs of [row, copy] as execute returns them.
+  # group - A lambda that returns a row's group, or nil for a row the cap ignores.
+  # share - The largest share a group may hold of the samples it counts.
+  def self.cap(samples, group, share, seed: 0)
+    random = Random.new(seed)
+    counted = samples.reject { |row, _| group.call(row).nil? }
+    limit = cap_limit(counted.map { |row, _| group.call(row) }.tally.values, share)
+    dropped = counted.group_by { |row, _| group.call(row) }.flat_map do |_, members|
+      members.sort_by { |_, copy| [-copy, random.rand] }.first([members.size - limit, 0].max)
+    end
+    samples - dropped
+  end
+
+  # Returns the largest group size such that, after capping every group to it, none holds more than share.
+  def self.cap_limit(sizes, share)
+    limit = sizes.max.to_i
+    limit -= 1 while limit.positive? && limit > share * sizes.sum { |size| [size, limit].min }
+    limit
+  end
+  private_class_method :cap_limit
+
   # Executes the rebalancing.
   #
   # Returns pairs of [row, copy], where copy numbers the copies of a row from 0.

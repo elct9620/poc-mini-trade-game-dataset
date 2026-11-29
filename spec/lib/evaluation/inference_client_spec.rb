@@ -43,13 +43,26 @@ RSpec.describe Evaluation::InferenceClient do
       it { is_expected.to eq('{"action":"talk"}') }
     end
 
-    context 'when a response format is given' do
-      subject(:client) { described_class.new(endpoint, response_format: { 'type' => 'json_object' }) }
+    context 'when the JSON schema is on and a call gives its schema' do
+      subject(:client) { described_class.new(endpoint, json_schema: true) }
 
-      it 'is expected to send it with greedy decoding' do
-        client.complete(messages)
+      it 'is expected to send the schema as the response format with greedy decoding' do
+        client.complete(messages, schema: { 'type' => 'object' }, name: 'extract')
         thread.join(1)
-        expect(requests.first).to include('response_format' => { 'type' => 'json_object' }, 'temperature' => 0)
+        expect(requests.first).to include(
+          'response_format' => { 'type' => 'json_schema', 'json_schema' => { 'name' => 'extract', 'schema' => { 'type' => 'object' } } },
+          'temperature' => 0
+        )
+      end
+    end
+
+    context 'when the JSON schema is off' do
+      subject(:client) { described_class.new(endpoint) }
+
+      it 'is expected to send no response format' do
+        client.complete(messages, schema: { 'type' => 'object' })
+        thread.join(1)
+        expect(requests.first).not_to have_key('response_format')
       end
     end
 

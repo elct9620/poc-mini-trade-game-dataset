@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+require 'zlib'
+require_relative 'variables'
+
 ##
 # = Names
 # Pools of people and places a sample registers as variables. Train and test pools are disjoint,
@@ -31,4 +34,20 @@ module Names
       栗樹莊 黑曜堤
     ].freeze
   }.freeze
+
+  module_function
+
+  # Returns the names a row's variables take in a sample, as an id-to-name Hash drawn from the pool.
+  # A dialogue keeps one set of names, each copy moves to other names, and a pool name the line or
+  # previous turn already says is skipped, since the player may name someone the game never registered.
+  def pick(row, pool, copy = 0)
+    seed = Zlib.crc32("#{row['item_name']}/#{row['dialogue']}") + copy
+    said = [row['input'], row['previous_player'], row['previous_npc']].join
+    taken = []
+    Variables.parse(row['vars']).keys.sort.to_h do |id|
+      choices = pool.fetch(id[/\A[a-z]+/]) - taken - pool.values.flatten.select { |name| said.include?(name) }
+      taken << choices[(seed + id[/\d+/].to_i) % choices.size]
+      [id, taken.last]
+    end
+  end
 end

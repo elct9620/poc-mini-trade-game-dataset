@@ -35,6 +35,22 @@ RSpec.describe Dataset do
       it { expect(rows[1].fields('previous_player', 'previous_npc')).to eq(['多少錢？', '這把要100金幣。']) }
     end
 
+    context 'when a dialogue has three turns' do
+      let(:csv_content) do
+        <<~CSV
+          id,dialogue,turn,intent,attitude,note,action,input,message
+          1,1,1,haggle,plain,問價,counter,多少錢？,這把要100金幣。
+          2,1,2,offer,plain,出價,counter,80金幣可以嗎？,90金幣吧。
+          3,1,3,offer,polite,接受開價,sell,好，90金幣。,成交。
+        CSV
+      end
+
+      it { expect(rows[0]['history']).to eq([]) }
+      it { expect(rows[1]['history']).to eq([]) }
+      it { expect(rows[2]['history'].map { |turn| turn['note'] }).to eq(['問價']) }
+      it { expect(rows[2]['history'].first).not_to have_key('input') }
+    end
+
     context 'when the earlier turn belongs to another dialogue' do
       let(:csv_content) do
         <<~CSV

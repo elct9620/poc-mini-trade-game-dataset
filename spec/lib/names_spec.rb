@@ -26,3 +26,29 @@ RSpec.describe Names do
     end
   end
 end
+
+RSpec.describe Names, '.pick' do
+  subject(:pick) { described_class.pick(row, Names::TRAIN) }
+
+  let(:row) { { 'item_name' => '林語豎琴', 'dialogue' => '7', 'vars' => 'person1=藥師阿月;person2=船長海德;place1=舊港', 'input' => '你好' } }
+
+  it { expect(pick.keys).to eq(%w[person1 person2 place1]) }
+  it { expect(pick.values.uniq.size).to eq(3) }
+  it { expect(pick['place1']).to satisfy { |name| Names::TRAIN['place'].include?(name) } }
+
+  it 'is expected to keep one dialogue in one set of names' do
+    expect(described_class.pick(row.merge('input' => '再見'), Names::TRAIN)).to eq(pick)
+  end
+
+  it 'is expected to move each copy to other names' do
+    expect(described_class.pick(row, Names::TRAIN, 1)).not_to eq(pick)
+  end
+
+  it 'is expected to skip a pool name the line already says' do
+    said = Names::TRAIN['person'].first(23).join
+    expect(described_class.pick(row.merge('vars' => 'person1=藥師阿月', 'input' => said), Names::TRAIN)['person1'])
+      .to eq(Names::TRAIN['person'].last)
+  end
+
+  it { expect(described_class.pick(row.merge('vars' => nil), Names::TRAIN)).to eq({}) }
+end

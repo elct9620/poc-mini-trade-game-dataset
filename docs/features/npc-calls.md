@@ -300,7 +300,7 @@ A row of `train.csv`, `validation.csv`, or `test.csv` is one bargaining turn. Ro
 | `action`          | Render `action`                        |
 | `action_price`    | Render `price`                         |
 | `info`            | Render `info`                          |
-| `recall`          | `yes` when the reply depends on history |
+| `recall`          | The call whose reply depends on history |
 | `message`         | Render reply                           |
 
 `vars` lists `id=name` pairs separated by `;`, such as `person1=鐵匠老吳;place1=東街`. Emotion is not stored; the emotion table derives it.
@@ -357,12 +357,17 @@ Every occurrence of the row's currency or a registered name in its line and prev
 
 A training sample keeps a random number of its history entries, from none to all, dropping the oldest first. The model therefore meets every length and a truncated history, whatever limit a game picks.
 
-| Row               | Train                          | Validation, test |
-|-------------------|--------------------------------|------------------|
-| `recall` empty    | Random, 0 to 8, oldest dropped | All, up to 8     |
-| `recall` is `yes` | All, up to 8                   | All, up to 8     |
+| Row                | Train                          | Validation, test |
+|--------------------|--------------------------------|------------------|
+| `recall` empty     | Random, 0 to 8, oldest dropped | All, up to 8     |
+| `recall` set       | All, up to 8                   | All, up to 8     |
 
 A recall row's label or reply depends on a turn older than the previous one, so cutting its history would teach a guess. Its turn therefore stays in every sample, and evaluation can drop it on purpose to see whether the reply changes.
+
+| `recall`  | Depends on history                      |
+|-----------|-----------------------------------------|
+| `extract` | The extract labels, such as `subject`   |
+| `render`  | The reply, such as recalling a reason   |
 
 ## Rebalancing
 

@@ -16,13 +16,13 @@ RSpec.describe Evaluation do
         @requests = []
       end
 
-      def complete(messages)
-        @requests << messages
-        @reply
+      def complete(messages, schema: nil, name: nil)
+        @requests << { messages: messages, schema: schema, name: name }
+        @reply.is_a?(Array) ? @reply[@requests.size - 1] : @reply
       end
     end
   end
-  let(:extract_client) { fake_client.new('{"intent":"offer","attitude":"plain","offer":3619}') }
+  let(:extract_client) { fake_client.new('{"intent":"offer","attitude":"plain","offer":3619,"topic":null,"subject":null,"note":"出價"}') }
   let(:render_client) { fake_client.new(JSON.generate('message' => '4606星幣。')) }
 
   describe '#execute' do
@@ -33,9 +33,16 @@ RSpec.describe Evaluation do
 
     it 'is expected to send each call its prompt without the reference reply' do
       results
-      expect([extract_client.requests.first.map { |m| m['role'] }, render_client.requests.first.last['role']])
+      expect([extract_client.requests.first[:messages].map { |m| m['role'] }, render_client.requests.first[:messages].last['role']])
         .to eq([%w[system user], 'user'])
     end
+
+    it 'is expected to send each call the schema of its turn' do
+      results
+      expect([extract_client.requests.first[:schema], render_client.requests.first[:name]]).to eq([NpcSchema.extract([]), 'render'])
+    end
+
+    it { expect(results.first['extract']).to include('history_used' => nil) }
 
     it { expect(results.first['extract']).to include('extract_match' => true) }
     it { expect(results.first).to include('extract_reply', 'render_reply', 'render', 'latency') }
@@ -57,8 +64,32 @@ RSpec.describe Evaluation do
 
     it 'is expected to write the colliding word as the unit of the offer' do
       results
-      expect(extract_client.requests.first[1]['content']).to eq('這豎琴3619豎琴。')
+      expect(extract_client.requests.first[:messages][1]['content']).to eq('這豎琴3619豎琴。')
     end
+  end
+
+  describe '#execute with a recall row' do
+    subject(:results) { described_class.new([row], extract_client, render_client).execute }
+
+    let(:row) do
+      VALID_ROW.merge('turn' => '3', 'recall' => 'extract', 'intent' => 'inquire', 'offer' => '', 'topic' => 'people',
+                      'subject' => 'person1', 'vars' => 'person1=鐵匠老吳;person2=藥師阿月', 'action' => 'talk', 'action_price' => '',
+                      'history' => [{ 'intent' => 'inquire', 'topic' => 'people', 'attitude' => 'plain', 'note' => '問鐵匠老吳',
+                                      'action' => 'talk', 'item_name' => '林語豎琴', 'vars' => 'person1=鐵匠老吳' }])
+    end
+    let(:extract_client) do
+      fake_client.new(['{"intent":"inquire","attitude":"plain","offer":null,"topic":"people","subject":"person1","note":"問他"}',
+                       '{"intent":"inquire","attitude":"plain","offer":null,"topic":"people","subject":null,"note":"問他"}'])
+    end
+
+    it 'is expected to ask extract again without history' do
+      results
+      expect(extract_client.requests.last[:messages][0]['content']).to include('history: none')
+    end
+
+    it { expect(results.first['extract']).to include('history_used' => true, 'subject_match' => true) }
+    it { expect(results.first['render']).to include('history_used' => nil) }
+    it { expect(render_client.tap { results }.requests.size).to eq(1) }
   end
 
   describe '.summary' do

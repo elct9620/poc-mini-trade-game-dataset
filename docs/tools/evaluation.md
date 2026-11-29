@@ -2,10 +2,10 @@
 
 The evaluation tool scores a served model on a split by making both [NPC calls](../features/npc-calls.md) for every row and comparing each reply with the row. It is a tool for using the dataset and adds no requirement to the data.
 
-| Call    | Reply compared with                 |
-|---------|-------------------------------------|
-| Extract | The row's intent, attitude, offer   |
-| Render  | The row's action, price, currency   |
+| Call    | Reply compared with                          |
+|---------|----------------------------------------------|
+| Extract | The row's labels and note rules              |
+| Render  | The slots the row's reference message holds  |
 
 ## Usage
 
@@ -23,7 +23,7 @@ bundle exec ruby bin/evaluate test.csv --endpoint http://127.0.0.1:8080/v1 --jso
 | `--collision`       | Score only rows where the currency collides with a noun |
 | `--report`          | Write each row's replies and checks as JSONL         |
 
-Prompts use the test currencies, as a test conversion does. Replies use greedy decoding so runs repeat.
+Prompts use the test currencies and names with full history, as a test conversion does. With `--json-schema` each call sends the schema built for its turn's variables. Replies use greedy decoding so runs repeat.
 
 ### Collision Check
 
@@ -48,15 +48,16 @@ llama-server reuses the previous request's cache for a shared prefix by default.
 
 ## Metrics
 
-Each row is scored in three steps. A metric counts the rows where its check holds.
+Each row is scored in four steps. A metric counts the rows where its check holds.
 
 1. Send the extract prompt built from the row's turn.
 2. Send the render prompt built from the row's game decision.
-3. Check each reply against the row.
+3. For a recall row, send its call again with `history: none`.
+4. Check each reply against the row.
 
 ### Extract Metrics
 
-Extract metrics compare the reply's fields with the row's columns.
+Extract metrics compare the reply's fields with the row's columns. `extract_match` keeps to the three fields the gate has always read, so it stays comparable across contracts.
 
 | Metric           | A row counts when                          |
 |------------------|--------------------------------------------|
@@ -64,7 +65,10 @@ Extract metrics compare the reply's fields with the row's columns.
 | `intent_match`   | `intent` equals the row's                  |
 | `attitude_match` | `attitude` equals the row's                |
 | `offer_match`    | `offer` equals the row's, null when empty  |
-| `extract_match`  | All three fields match                     |
+| `extract_match`  | Intent, attitude, and offer all match      |
+| `topic_match`    | `topic` equals the row's, null when empty  |
+| `subject_match`  | `subject` equals the row's, null when empty |
+| `note_clean`     | The note keeps the note rules              |
 
 ### Render Metrics
 
@@ -78,10 +82,23 @@ Render metrics read the reply's message. Two metrics count only the rows they ap
 | `currency_foreign`    | All                     | The message writes a currency word instead of the slot |
 | `price_said`          | `sell` or `counter`     | The message has the `{price}` slot           |
 | `currency_own`        | Reference names a currency | The message has the `{currency}` slot     |
+| `name_said`           | Reference names a registered name | The message has a variable slot    |
+| `name_foreign`        | All                     | The message writes a registered name instead of its slot |
 
-`currency_foreign` is the only metric where lower is better. Known currencies are the train and test lists.
+`currency_foreign` and `name_foreign` are the metrics where lower is better. Known currencies are the train and test lists; the names are those the sample's variables took.
 
 Whether the message carries out the action, such as leaving instead of selling, is read by hand in the report.
+
+### History Use
+
+A recall row is asked twice, with its history and with `history: none`. `history_used` counts, on the call the row's `recall` names, the rows whose answer changed.
+
+| `recall`  | Changed means                              |
+|-----------|--------------------------------------------|
+| `extract` | Intent, topic, or subject differs          |
+| `render`  | The message differs                        |
+
+A high rate shows the model reads history. A render change is not yet a correct change, so read the two messages in the report.
 
 ### Simplified Characters
 
@@ -114,6 +131,7 @@ A model is releasable when its single test run meets every gate by the Wilson lo
 | `extract_match`                | Lower bound ≥ 0.85                     |
 | `price_said`                   | Lower bound ≥ 0.90                     |
 | `currency_own`, `currency_foreign` | Reported until a baseline exists   |
+| `topic_match`, `subject_match`, `name_foreign`, `history_used` | Reported until a baseline exists |
 | Render quality                 | Read 2 reports per action × emotion cell |
 
 ## Acceptance Criteria
@@ -122,6 +140,7 @@ The tool is complete when these hold:
 
 1. `bin/evaluate` prints the summary with every metric above and latency.
 2. A reply that is not a JSON object fails every metric of its call.
-3. With `--json-schema`, each call sends its schema from `lib/npc_schema.rb`.
+3. With `--json-schema`, each call sends the schema `lib/npc_schema.rb` builds for its turn.
 4. `price_said` and `currency_own` report their own totals.
 5. An unreachable endpoint or a failed response prints an error and exits with code 1.
+6. A recall row reports `history_used` on the call it names, and nil on the other.
