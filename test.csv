@@ -30,7 +30,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 29,11,2,靜心禪意立軸,hostile,金幣,place1=雲杉驛,10023,我還是出八千一百一十二金幣，沒有變。,offer,plain,8112,,,重申出價，說不加價,counter,10023,,,你耳朵有問題嗎？10023 金幣，聽不懂就請你離開。
 30,11,3,靜心禪意立軸,hostile,金幣,place1=雲杉驛,10023,拜託了，這幅立軸太美了，八千一百一十二金幣是我全部的誠意，請您體諒。,offer,polite,8112,,,懇求體諒，說已是全部誠意,leave,,,,我的耐心用完了，你一直重複同樣的話，不賣了，請回吧。
 31,12,1,永恆榮光女王權冠,hostile,金幣,person1=嚮導薩姆,70200,傳說永恆榮光女王權冠能鎮住全場，我想知道它的價格。,haggle,plain,,,,問價，提到傳說能鎮場,counter,70200,,,70200 金幣，買不起就別看了，別弄髒了我的貨。
-32,12,2,永恆榮光女王權冠,hostile,金幣,person1=嚮導薩姆,70200,我手上的資金有限，先出四萬九千一百四十金幣，這樣如何？,offer,plain,49140,,,出價，說資金有限,counter,69390,,,太少了，69390 金幣，不然就請你走人。
+32,12,2,永恆榮光女王權冠,hostile,金幣,person1=嚮導薩姆,70200,我手上的資金有限，先出四萬九千一百四十金幣，這樣如何？,offer,plain,49140,,,出價，說資金有限,counter,69390,,,太低了，69390 金幣，不然就請你走人。
 33,12,3,永恆榮光女王權冠,hostile,金幣,person1=嚮導薩姆,69390,那我再加些，56160金幣，這樣總可以了吧。,offer,plain,56160,,,加價，問這樣是否可以,counter,67284,,,還是不夠，67284 金幣，這是我讓步後的價格。
 34,12,4,永恆榮光女王權冠,hostile,金幣,person1=嚮導薩姆,67284,好吧，我再提高，六萬三千一百八十金幣，這已經很有誠意了。,offer,plain,63180,,,加價，說已很有誠意,counter,65178,,,勉強像話了些，但 65178 金幣才是我肯賣的價。
 35,12,5,永恆榮光女王權冠,hostile,金幣,person1=嚮導薩姆,65178,你的價我聽到了，我出65178金幣，這樣可以了吧？,offer,plain,65178,,,出價，問這樣行不行,sell,65178,,,終於講得通了，65178 金幣，我可以賣你。
@@ -234,7 +234,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 233,52,1,見習修士布鞋,allied,金幣,place1=琥珀泉;person1=老舵手蒲;place2=栗樹莊,51,這雙布鞋好舒服的樣子,haggle,polite,,,,稱讚布鞋舒服,counter,51,,,51 金幣就好，穿起來很舒服。
 234,52,2,見習修士布鞋,allied,金幣,place1=琥珀泉;person1=老舵手蒲;place2=栗樹莊,51,49金幣可以嗎,offer,plain,49,,,出價，問行不行,sell,47,,,好，算你 47 金幣，已經最優惠了。
 235,53,1,赤隼羽飾傳令旗,allied,金幣,person1=馴鷹人伊森;person2=嚮導薩姆,889,軍旗有點帥，開價吧,haggle,plain,,,,稱讚軍旗帥，請對方開價,counter,889,,,赤隼羽飾傳令旗，889 金幣給自己人。
-236,53,2,赤隼羽飾傳令旗,allied,金幣,person1=馴鷹人伊森;person2=嚮導薩姆,889,622金幣行不行,offer,plain,622,,,出價，問行不行,counter,806,,,太少，806 金幣給你。
+236,53,2,赤隼羽飾傳令旗,allied,金幣,person1=馴鷹人伊森;person2=嚮導薩姆,889,622金幣行不行,offer,plain,622,,,出價，問行不行,counter,806,,,太低，806 金幣給你。
 237,53,3,赤隼羽飾傳令旗,allied,金幣,person1=馴鷹人伊森;person2=嚮導薩姆,806,我想想,chat,plain,,,,說要考慮,talk,,,,好，你慢慢考慮。
 238,53,4,赤隼羽飾傳令旗,allied,金幣,person1=馴鷹人伊森;person2=嚮導薩姆,806,711吧,offer,plain,711,,,出價，提議此價,counter,723,,,很接近了，再加一點，723 金幣。
 239,53,5,赤隼羽飾傳令旗,allied,金幣,person1=馴鷹人伊森;person2=嚮導薩姆,723,那就723,offer,plain,723,,,出價，提議此價,sell,723,,,好，723 金幣成交。
@@ -322,12 +322,12 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 321,78,3,縛靈銀鎖鏈,neutral,金幣,person1=陶工尤里;person2=畫師莫尼,1265,這條鎖鏈多少錢？,haggle,plain,,,,問鎖鏈的價錢,counter,1265,,,1265 金幣，價格很公道。
 322,78,4,縛靈銀鎖鏈,neutral,金幣,person1=陶工尤里;person2=畫師莫尼,1265,陶工尤里是怎樣的人？,inquire,plain,,people,person1,問陶工尤里是怎樣的人,talk,,陶工尤里的陶罐做得很耐用,render,陶工尤里的陶罐做得很耐用。
 323,79,1,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,鐘匠哈羅是什麼樣的人？,inquire,plain,,people,person1,問鐘匠哈羅是什麼樣的人,talk,,鐘匠哈羅修的鐘從不出錯,,鐘匠哈羅修的鐘從不會出錯。
-324,79,2,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,老闆，2156金幣可以賣我嗎？,offer,polite,2156,,,出價，詢問可否成交,counter,3450,,,2156 金幣太少了，要 3450 金幣。
+324,79,2,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,老闆，2156金幣可以賣我嗎？,offer,polite,2156,,,出價，詢問可否成交,counter,3450,,,2156 金幣太低了，要 3450 金幣。
 325,79,3,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,那個原價是多少？,haggle,plain,,,,問原價,counter,3450,,,3450 金幣，已經是朋友價了。
 326,79,4,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,這面戰旗看起來很舊。,chat,plain,,,,說戰旗看起來很舊,talk,,,,舊才有味道啊，這可是古競技場留下來的。
 327,79,5,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,那個人平常都在哪裡活動，你知道嗎？,inquire,plain,,people,person1,問鐘匠哈羅平常在哪活動,talk,,鐘匠哈羅白天都待在自己的工坊裡,extract,鐘匠哈羅白天都待在自己的工坊裡。
 328,80,1,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,馴鷹人伊森最近過得怎樣？,inquire,plain,,people,person2,問馴鷹人伊森近況,talk,,馴鷹人伊森最近養了新的老鷹,,馴鷹人伊森最近養了新的老鷹呢。
-329,80,2,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,老闆，2156金幣可以賣我嗎？,offer,polite,2156,,,出價，詢問可否成交,counter,3450,,,2156 金幣太少了，要 3450 金幣。
+329,80,2,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,老闆，2156金幣可以賣我嗎？,offer,polite,2156,,,出價，詢問可否成交,counter,3450,,,2156 金幣太低了，要 3450 金幣。
 330,80,3,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,那個原價是多少？,haggle,plain,,,,問原價,counter,3450,,,3450 金幣，已經是朋友價了。
 331,80,4,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,這面戰旗看起來很舊。,chat,plain,,,,說戰旗看起來很舊,talk,,,,舊的才有味道啊，這可是古競技場留下來的。
 332,80,5,古競技場亡魂戰旗,allied,金幣,person1=鐘匠哈羅;person2=馴鷹人伊森,3450,那個人平常都在哪裡活動，你知道嗎？,inquire,plain,,people,person2,問馴鷹人伊森平常在哪活動,talk,,馴鷹人伊森常在山坡上訓練老鷹,extract,馴鷹人伊森常在山坡上訓練老鷹。
@@ -489,7 +489,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 488,132,3,幽影透鏡組,hostile,金幣,,935,請問這個多少錢？,haggle,polite,,,,問價格,counter,935,,render,935 金幣，要買就快點。
 489,133,1,鯉躍龍門金珊瑚徽章,hostile,金幣,person1=嚮導薩姆,8250,鯉躍龍門金珊瑚徽章怎麼賣？我要送朋友當賀禮。,haggle,plain,,,,問價格，說要送朋友當賀禮,counter,8250,,,8250 金幣，送人也是這個價格。
 490,133,2,鯉躍龍門金珊瑚徽章,hostile,金幣,person1=嚮導薩姆,8250,徽章做得很漂亮。,chat,plain,,,,稱讚徽章漂亮,talk,,,,知道漂亮就不要亂摸。
-491,133,3,鯉躍龍門金珊瑚徽章,hostile,金幣,person1=嚮導薩姆,8250,麻煩你，6881金幣可以嗎？,offer,polite,6881,,,出價,counter,8250,,render,送朋友也不行，6881 金幣太少，要 8250 金幣。
+491,133,3,鯉躍龍門金珊瑚徽章,hostile,金幣,person1=嚮導薩姆,8250,麻煩你，6881金幣可以嗎？,offer,polite,6881,,,出價,counter,8250,,render,送朋友也不行，6881 金幣太低，要 8250 金幣。
 492,134,1,鯉躍龍門金珊瑚徽章,hostile,金幣,person1=嚮導薩姆,8250,鯉躍龍門金珊瑚徽章怎麼賣？,haggle,plain,,,,問徽章的價格,counter,8250,,,8250 金幣，要買就快點。
 493,134,2,鯉躍龍門金珊瑚徽章,hostile,金幣,person1=嚮導薩姆,8250,徽章做得很漂亮。,chat,plain,,,,稱讚徽章漂亮,talk,,,,知道漂亮就別亂摸。
 494,134,3,鯉躍龍門金珊瑚徽章,hostile,金幣,person1=嚮導薩姆,8250,麻煩你，6881金幣可以嗎？,offer,polite,6881,,,出價,counter,8250,,render,6881 金幣不行，要 8250 金幣。
