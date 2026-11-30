@@ -63,7 +63,9 @@ class Evaluation
   def ask(call, row, currency, names, history: NpcPrompt::HISTORY_LIMIT)
     client = call == :extract ? @extract_client : @render_client
     messages = NpcPrompt.public_send(call, row, currency, names: names, history: history)[0..-2]
-    client.complete(messages, schema: NpcSchema.public_send(call, Variables.parse(row['vars']).keys), name: call.to_s)
+    ids = Variables.parse(row['vars']).keys
+    schema = call == :extract ? NpcSchema.extract(ids) : NpcSchema.render(ids, **Judge.number_slots(row))
+    client.complete(messages, schema: schema, name: call.to_s)
   end
 
   # Adds history_used to the call a recall row depends on, from a second ask without history.

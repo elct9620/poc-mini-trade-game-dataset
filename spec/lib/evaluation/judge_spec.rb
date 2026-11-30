@@ -106,6 +106,11 @@ RSpec.describe Evaluation::Judge do
     end
   end
 
+  describe '.number_slots' do
+    it { expect(described_class.number_slots(VALID_ROW)).to eq(price: true, offer: true) }
+    it { expect(described_class.number_slots(VALID_ROW.merge('action_price' => '', 'offer' => ''))).to eq(price: false, offer: false) }
+  end
+
   describe '.render' do
     subject(:checks) { described_class.render(row, JSON.generate('message' => message), '星幣') }
 
@@ -125,6 +130,19 @@ RSpec.describe Evaluation::Judge do
       let(:message) { '差太多了，{price}星幣。' }
 
       it { is_expected.to include('currency_foreign' => true, 'currency_own' => false) }
+    end
+
+    context 'when the message writes the currency word itself after a spaced price' do
+      let(:message) { '差太多了，{price} 星幣。' }
+
+      it { is_expected.to include('currency_foreign' => true) }
+    end
+
+    context 'when a talk turn without a price writes the price slot' do
+      let(:row) { VALID_ROW.merge('intent' => 'chat', 'offer' => '', 'action' => 'talk', 'action_price' => '') }
+      let(:message) { '別家的罐子一般 {price} {currency}。' }
+
+      it { is_expected.to include('message_clean' => false, 'price_said' => nil) }
     end
 
     context 'when a currency word is an ordinary noun in the message' do

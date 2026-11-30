@@ -17,13 +17,20 @@ class Evaluation
   ##
   module Judge
     KNOWN_CURRENCIES = (Currency::TRAIN + Currency::TEST).freeze
-    # A currency word written right after a number slot replaces the {currency} slot. Elsewhere the same word can be
-    # an ordinary noun, such as 寶石 in 紅寶石軸承, so it is not counted.
-    CURRENCY_AFTER_SLOT = /\{(?:price|offer)\}(?:#{KNOWN_CURRENCIES.map { |word| Regexp.escape(word) }.join('|')})/
+    # A currency word written right after a number slot, with or without the space that sets the number apart,
+    # replaces the {currency} slot. Elsewhere the same word can be an ordinary noun, such as 寶石 in 紅寶石軸承,
+    # so it is not counted.
+    CURRENCY_AFTER_SLOT = /\{(?:price|offer)\} ?(?:#{KNOWN_CURRENCIES.map { |word| Regexp.escape(word) }.join('|')})/
     VARIABLE_SLOT = /\{(?:person|place)\d+\}/
     NOTE_LIMIT = 20
 
     module_function
+
+    # Returns the number slots the row's turn offers the render call: {price} when the action carries a price,
+    # {offer} when the player named one. Evaluation asks with the same schema the game sends.
+    def number_slots(row)
+      { price: !row['action_price'].to_s.empty?, offer: !row['offer'].to_s.empty? }
+    end
 
     # Returns the extract checks: the reply's fields against the row's columns. extract_match keeps to intent,
     # attitude, and offer, so the gate stays comparable; topic, subject, and note are reported beside it.
@@ -54,7 +61,7 @@ class Evaluation
       reference = Slots.message(row)
       {
         'json_valid' => !parse_object(reply).nil?,
-        'message_clean' => !text.nil? && NpcSchema.message_pattern(Variables.parse(row['vars']).keys).match?(text),
+        'message_clean' => !text.nil? && NpcSchema.message_pattern(Variables.parse(row['vars']).keys, **number_slots(row)).match?(text),
         'message_traditional' => !text.nil? && text.each_char.none? { |char| SIMPLIFIED_CHARACTERS.key?(char) },
         'currency_foreign' => text.nil? || CURRENCY_AFTER_SLOT.match?(text),
         'price_said' => row['action_price'].to_s.empty? ? nil : !text.nil? && text.include?('{price}'),

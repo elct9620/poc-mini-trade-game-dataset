@@ -20,6 +20,14 @@ RSpec.describe NpcSchema do
     it { is_expected.to match('算你 {price} {currency}，{offer} 太低了。') }
     it { is_expected.not_to match('差 太多了，{price} {currency}。') }
     it { is_expected.not_to match('{currency} {item}') }
+
+    context 'when the turn carries no price and no offer' do
+      subject(:pattern) { described_class.message_pattern(%w[person1], price: false, offer: false) }
+
+      it { is_expected.to match('{person1}說這個不好說。') }
+      it { is_expected.not_to match('一般 {price} {currency}。') }
+      it { is_expected.not_to match('你出 {offer} {currency}？') }
+    end
     it { is_expected.not_to match('{person2}說差太多了。') }
     it { is_expected.not_to match('差太多了，4606銀幣。') }
     it { is_expected.not_to match('這枚 embl850') }
@@ -51,8 +59,11 @@ RSpec.describe NpcSchema do
   end
 
   describe '.render' do
-    it 'is expected to accept every render reply of the dataset' do
-      rejected = rows.reject { |row| SchemaCheck.valid?(described_class.render(ids.call(row)), JSON.parse(NpcPrompt.render(row, '銀幣')[2]['content'])) }
+    it 'is expected to accept every render reply of the dataset with only its turn\'s number slots' do
+      rejected = rows.reject do |row|
+        schema = described_class.render(ids.call(row), price: !row['action_price'].to_s.empty?, offer: !row['offer'].to_s.empty?)
+        SchemaCheck.valid?(schema, JSON.parse(NpcPrompt.render(row, '銀幣')[2]['content']))
+      end
       expect(rejected.map { |row| [row['id'], row['message']] }).to be_empty
     end
   end

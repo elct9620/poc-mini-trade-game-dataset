@@ -43,18 +43,20 @@ module NpcSchema
   end
 
   # Returns the render reply schema: a message of message characters and the turn's slots, number slots spaced.
-  def render(ids = [])
+  # A turn offers {price} only when the game's action carries a price and {offer} only when the player named one,
+  # so the model cannot write a number slot the game has no value for.
+  def render(ids = [], price: true, offer: true)
     {
       'type' => 'object',
-      'properties' => { 'message' => text(MESSAGE_SLOTS + slots(ids)) },
+      'properties' => { 'message' => text(message_slots(price, offer) + slots(ids)) },
       'required' => %w[message],
       'additionalProperties' => false
     }
   end
 
-  # Returns the Regexp a whole message must match for the turn's variables.
-  def message_pattern(ids = [])
-    /\A#{body(MESSAGE_SLOTS + slots(ids))}\z/
+  # Returns the Regexp a whole message must match for the turn's variables and number slots.
+  def message_pattern(ids = [], price: true, offer: true)
+    /\A#{body(message_slots(price, offer) + slots(ids))}\z/
   end
 
   # Returns the Regexp a whole note must match for the turn's variables.
@@ -88,5 +90,9 @@ module NpcSchema
     ids.map { |id| "{#{id}}" }
   end
 
-  private_class_method :branch, :text, :body, :slots
+  def message_slots(price, offer)
+    MESSAGE_SLOTS.reject { |slot| (slot == '{price}' && !price) || (slot == '{offer}' && !offer) }
+  end
+
+  private_class_method :branch, :text, :body, :slots, :message_slots
 end

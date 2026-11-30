@@ -276,7 +276,7 @@ The game sends each call's JSON schema as `response_format`, so decoding cannot 
 | `offer`   | A positive integer or null                      |
 | `subject` | One of the turn's variables, or null            |
 | `note`    | Text with `{item}` and the turn's variables     |
-| `message` | Text with every slot the turn registers         |
+| `message` | Text with the turn's slots; `{price}` only on sell or counter, `{offer}` only after an offer |
 
 All fields are required. Text holds CJK ideographs, full-width punctuation `，。、！？：；「」『』（）…—～`, and the turn's slots; digits are left out, so a number can only come from a slot. A half-width space may stand only beside `{price}` or `{offer}`.
 
@@ -398,7 +398,7 @@ The contract holds only if the game does its part. Each duty keeps a decision ou
 | Variables            | The game registers names and keeps their ids stable in a dialogue |
 | Info                 | The game picks info by topic, subject, and its state |
 | History              | The game builds entries and picks how many to keep |
-| Schemas              | The game builds each call's schema from the turn's variables |
+| Schemas              | The game builds each call's schema from the turn's variables, price, and offer |
 | Slots                | The game writes every slot before showing a line |
 
 ## Conversion
