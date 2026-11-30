@@ -519,7 +519,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 518,138,1,星河睡蓮香水,friendly,金幣,,25500,這瓶香水是怎麼做出來的啊？,chat,plain,,,,問香水怎麼做的,talk,,,,是用睡蓮花瓣慢慢萃取出來的喔。
 519,138,2,星河睡蓮香水,friendly,金幣,,25500,這瓶香水聞起來很特別。,chat,plain,,,,稱讚香水味道特別,talk,,,,對吧，這個味道很清爽的。
 520,138,3,星河睡蓮香水,friendly,金幣,,25500,剛剛說的那件事後來呢？,chat,plain,,,,追問剛才說的事後續,talk,,,extract,後來試了很多次，才調出這個味道喔。
-521,139,1,夜空藍星石,neutral,金幣,person2=馴鷹人伊森;person1=鐘匠哈羅,748,你認識馴鷹人伊森嗎？,inquire,plain,,people,person2,問馴鷹人伊森是誰,talk,,馴鷹人伊森養的鷹很聽話,,馴鷹人伊森啊，他養的鷹很聽話。
+521,139,1,夜空藍星石,neutral,金幣,person2=馴鷹人伊森;person1=鐘匠哈羅,748,你認識馴鷹人伊森嗎？,inquire,plain,,people,person2,問馴鷹人伊森是誰,talk,,馴鷹人伊森養的鷹很聽話,,馴鷹人伊森啊，他養的老鷹很聽話。
 522,139,2,夜空藍星石,neutral,金幣,person2=馴鷹人伊森;person1=鐘匠哈羅,748,夜空藍星石多少錢？,haggle,plain,,,,問星石的價格,counter,748,,,夜空藍星石要 748 金幣。
 523,139,3,夜空藍星石,neutral,金幣,person2=馴鷹人伊森;person1=鐘匠哈羅,748,所以到底多少？,haggle,plain,,,,重問價格,counter,748,,,748 金幣，價格不會變。
 524,139,4,夜空藍星石,neutral,金幣,person2=馴鷹人伊森;person1=鐘匠哈羅,748,他人怎麼樣？,inquire,plain,,people,person2,問馴鷹人伊森人品如何,talk,,,extract,馴鷹人伊森的事就不多說了，你還是看看星石吧。
@@ -598,10 +598,10 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 597,158,4,無眠夢主琉璃鏡,allied,金幣,person1=鐘匠哈羅,25300,麻煩你，17099金幣行不行？,offer,polite,17099,,,再次出價,counter,25300,,,還是不行，要 25300 金幣。
 598,158,5,無眠夢主琉璃鏡,allied,金幣,person1=鐘匠哈羅,25300,你最近生意怎麼樣？,inquire,plain,,self,,問最近生意如何,talk,,最近來店裡的客人變多了,render,還不錯呀，最近來店裡的客人變多了。
 599,159,1,傳奇鋼索王者之靴,friendly,金幣,,2530,最近有什麼新鮮事嗎？,inquire,plain,,news,,問最近有什麼新鮮事,talk,,有支商隊在路上遇到風暴,,聽說有一支商隊在路上遇到風暴呢。
-600,159,2,傳奇鋼索王者之靴,friendly,金幣,,2530,這雙靴子看起來蠻耐穿的。,chat,plain,,,,稱讚靴子耐穿,talk,,,,對呀，鋼索編的底很耐磨，穿很久都沒問題。
+600,159,2,傳奇鋼索王者之靴,friendly,金幣,,2530,這雙靴子看起來蠻耐穿的。,chat,plain,,,,稱讚靴子耐穿,talk,,,,對呀，鋼索編的鞋底很耐磨，穿很久都沒問題。
 601,159,3,傳奇鋼索王者之靴,friendly,金幣,,2530,你剛剛說的那件事，後來到底怎麼樣了？,inquire,plain,,news,,追問剛說的事後續,talk,,那支商隊後來平安到達,extract,放心，那支商隊後來平安到達了，大家都鬆了口氣。
 602,160,1,傳奇鋼索王者之靴,friendly,金幣,,2530,這雙靴子是誰做的啊？,chat,plain,,,,問靴子是誰做的,talk,,,,是一位老匠人做的，他花了很長的時間呢。
-603,160,2,傳奇鋼索王者之靴,friendly,金幣,,2530,這雙靴子看起來蠻耐穿的。,chat,plain,,,,稱讚靴子耐穿,talk,,,,對呀，鋼索編的底很耐磨，穿很久都沒問題。
+603,160,2,傳奇鋼索王者之靴,friendly,金幣,,2530,這雙靴子看起來蠻耐穿的。,chat,plain,,,,稱讚靴子耐穿,talk,,,,對呀，鋼索編的鞋底很耐磨，穿很久都沒問題。
 604,160,3,傳奇鋼索王者之靴,friendly,金幣,,2530,你剛剛說的那件事，後來到底怎麼樣了？,chat,plain,,,,追問剛說的故事後續,talk,,,extract,後來這雙靴子輾轉到了我手上，我一直很珍惜。
 605,161,1,琥珀封存齒輪標本,neutral,金幣,person1=釀酒師拉斐;person2=馴鷹人伊森,7590,釀酒師拉斐是個怎樣的人？,inquire,plain,,people,person1,問釀酒師拉斐是怎樣的人,talk,,釀酒師拉斐釀的麥酒很受歡迎,,釀酒師拉斐釀的麥酒很受歡迎。
 606,161,2,琥珀封存齒輪標本,neutral,金幣,person1=釀酒師拉斐;person2=馴鷹人伊森,7590,不好意思，5517金幣可以嗎？,offer,polite,5517,,,出價，請求算便宜,counter,7590,,,抱歉，標本要 7590 金幣，不能再低了。
@@ -666,7 +666,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 665,184,2,龍膽烈酒壺,hostile,金幣,person1=磨粉人瑪特,15000,請問磨粉人瑪特？,inquire,polite,,people,person1,問磨粉人瑪特的事,talk,,磨粉人瑪特在風車磨坊工作,,磨粉人瑪特在風車磨坊工作，其他的別問我。
 666,184,3,龍膽烈酒壺,hostile,金幣,person1=磨粉人瑪特,15000,怎麼進貨的？,inquire,plain,,trade,,問怎麼進貨,talk,,,,這是生意機密，不關你的事。
 667,185,1,蛇紋蒸發皿,hostile,金幣,person1=畫師莫尼,375,請問這個蒸發皿多少錢,haggle,polite,,,,問價格,counter,375,,,蛇紋蒸發皿，375 金幣。
-668,185,2,蛇紋蒸發皿,hostile,金幣,person1=畫師莫尼,375,請問有別的嗎,inquire,polite,,trade,,問有沒有別的貨,talk,,架上還有天秤和試劑瓶,,架上還有天秤和試劑瓶，自己看。
+668,185,2,蛇紋蒸發皿,hostile,金幣,person1=畫師莫尼,375,請問有別的嗎,inquire,polite,,trade,,問有沒有別的貨,talk,,架上還有天秤和試劑瓶,,架子上還有天秤和試劑瓶，自己看。
 669,185,3,蛇紋蒸發皿,hostile,金幣,person1=畫師莫尼,375,最近有新消息,inquire,plain,,news,,問最近有沒有新消息,talk,,最近城裡在整頓市集,,城裡最近在整頓市集，沒別的事就別煩我。
 670,186,1,暗影斗篷,hostile,金幣,person1=牧羊人迪卡;place1=雲杉驛,748,這件多少錢,haggle,plain,,,,問價格,counter,748,,,暗影斗篷，748 金幣。
 671,186,2,暗影斗篷,hostile,金幣,person1=牧羊人迪卡;place1=雲杉驛,748,麻煩說說別家的行情,inquire,polite,,trade,,問別家的行情,talk,,別家的斗篷價格差不多,,別家的斗篷價格都差不多，沒什麼好比的。
