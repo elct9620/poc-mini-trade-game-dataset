@@ -11,6 +11,9 @@
 module NpcSchema
   # Slots the game fills in a render message; the model writes no number, currency word, or item name itself.
   MESSAGE_SLOTS = %w[{price} {offer} {currency} {item}].freeze
+  # Slots the game fills with a number. Taiwan writing puts a half-width space between Chinese and a number,
+  # so these alone may carry a space on either side; a space anywhere else stays out.
+  NUMBER_SLOTS = %w[{price} {offer}].freeze
   NOTE_SLOTS = %w[{item}].freeze
 
   # Characters text may use besides slots: CJK ideographs and full-width punctuation. Digits are left out,
@@ -39,7 +42,7 @@ module NpcSchema
     }
   end
 
-  # Returns the render reply schema: a message of message characters and the turn's slots.
+  # Returns the render reply schema: a message of message characters and the turn's slots, number slots spaced.
   def render(ids = [])
     {
       'type' => 'object',
@@ -77,7 +80,8 @@ module NpcSchema
   end
 
   def body(slot_list)
-    "([#{MESSAGE_CHARACTERS}]|#{slot_list.map { |slot| Regexp.escape(slot) }.join('|')})+"
+    slots = slot_list.map { |slot| NUMBER_SLOTS.include?(slot) ? " ?#{Regexp.escape(slot)} ?" : Regexp.escape(slot) }
+    "([#{MESSAGE_CHARACTERS}]|#{slots.join('|')})+"
   end
 
   def slots(ids)

@@ -17,6 +17,9 @@ RSpec.describe NpcSchema do
     subject(:pattern) { described_class.message_pattern(%w[person1]) }
 
     it { is_expected.to match('{person1}說差太多了，{price}{currency}。') }
+    it { is_expected.to match('算你 {price} {currency}，{offer} 太低了。') }
+    it { is_expected.not_to match('差 太多了，{price} {currency}。') }
+    it { is_expected.not_to match('{currency} {item}') }
     it { is_expected.not_to match('{person2}說差太多了。') }
     it { is_expected.not_to match('差太多了，4606銀幣。') }
     it { is_expected.not_to match('這枚 embl850') }

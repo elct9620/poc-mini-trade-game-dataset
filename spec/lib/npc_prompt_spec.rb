@@ -31,7 +31,7 @@ RSpec.describe NpcPrompt do
     it 'is expected to put the task and turn after the shared sections' do
       expect(messages[0]['content']).to eq(
         "#{shared}# Task\nextract\n# Turn\nitem: 林語豎琴\nprice: 5170\nvars: none\nhistory: none\n" \
-        "previous_player: 想問問價錢。\nprevious_npc: 這把要5170銀幣。"
+        "previous_player: 想問問價錢。\nprevious_npc: 這把要 5170 銀幣。"
       )
     end
 
@@ -99,7 +99,7 @@ RSpec.describe NpcPrompt do
       )
     end
 
-    it { expect(JSON.parse(messages[2]['content'])).to eq('message' => '差太多了啦，{price}{currency}，這已經很低了。') }
+    it { expect(JSON.parse(messages[2]['content'])).to eq('message' => '差太多了啦，{price} {currency}，這已經很低了。') }
 
     context 'when the NPC leaves' do
       let(:row) { VALID_ROW.merge('intent' => 'chat', 'offer' => '', 'action' => 'leave', 'action_price' => '') }

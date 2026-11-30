@@ -9,27 +9,27 @@ RSpec.describe Slots do
     subject { described_class.message(row) }
 
     context 'when the message names the player offer and the counter' do
-      let(:row) { VALID_ROW.merge('message' => '3619金幣太少了，4606金幣。') }
+      let(:row) { VALID_ROW.merge('message' => '3619 金幣太少了，4606 金幣。') }
 
-      it { is_expected.to eq('{offer}{currency}太少了，{price}{currency}。') }
+      it { is_expected.to eq('{offer} {currency}太少了，{price} {currency}。') }
     end
 
     context 'when the NPC sells at the player offer' do
-      let(:row) { VALID_ROW.merge('action' => 'sell', 'action_price' => '3619', 'message' => '好，3619金幣成交。') }
+      let(:row) { VALID_ROW.merge('action' => 'sell', 'action_price' => '3619', 'message' => '好，3619 金幣成交。') }
 
-      it { is_expected.to eq('好，{price}{currency}成交。') }
+      it { is_expected.to eq('好，{price} {currency}成交。') }
     end
 
     context 'when a number contains the price' do
-      let(:row) { VALID_ROW.merge('action_price' => '46', 'offer' => '', 'message' => '4606金幣，不是46金幣。') }
+      let(:row) { VALID_ROW.merge('action_price' => '46', 'offer' => '', 'message' => '4606 金幣，不是 46 金幣。') }
 
-      it { is_expected.to eq('4606{currency}，不是{price}{currency}。') }
+      it { is_expected.to eq('4606 {currency}，不是 {price} {currency}。') }
     end
 
     context 'when the message names the item and a registered person' do
-      let(:row) { VALID_ROW.merge('vars' => 'person1=鐵匠老吳', 'message' => '林語豎琴是鐵匠老吳修的，4606金幣。') }
+      let(:row) { VALID_ROW.merge('vars' => 'person1=鐵匠老吳', 'message' => '林語豎琴是鐵匠老吳修的，4606 金幣。') }
 
-      it { is_expected.to eq('{item}是{person1}修的，{price}{currency}。') }
+      it { is_expected.to eq('{item}是{person1}修的，{price} {currency}。') }
     end
   end
 

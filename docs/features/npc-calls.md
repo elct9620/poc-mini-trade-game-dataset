@@ -252,7 +252,7 @@ The reply is the NPC's line only, with slots where the game writes its values. T
 {"message":"{person1}啊，上個月就搬去{place1}了。"}
 ```
 
-A message uses `{price}`, `{offer}`, `{currency}`, `{item}`, and the turn's variables.
+A message uses `{price}`, `{offer}`, `{currency}`, `{item}`, and the turn's variables. As Taiwan writing does, a half-width space sets each number apart from Chinese: `算你 {price} {currency}`, never `{price}{currency}` or a space anywhere else.
 
 ### Slot Conversion
 
@@ -264,7 +264,7 @@ Dataset text keeps its literal values, and conversion turns them into slots. Eve
 4. Replace the row's `item_name` with `{item}`.
 5. Replace each name in `vars` with its variable.
 
-When the offer equals the price, as on a sale at the player's offer, the number becomes `{price}`. Steps 4 and 5 apply to messages, notes, and info; previous turns and the player's line keep their names.
+When the offer equals the price, as on a sale at the player's offer, the number becomes `{price}`. The spaces beside a number stay beside its slot. Steps 4 and 5 apply to messages, notes, and info; previous turns and the player's line keep their names.
 
 ## Reply Schemas
 
@@ -278,7 +278,7 @@ The game sends each call's JSON schema as `response_format`, so decoding cannot 
 | `note`    | Text with `{item}` and the turn's variables     |
 | `message` | Text with every slot the turn registers         |
 
-All fields are required. Text holds CJK ideographs, full-width punctuation `，。、！？：；「」『』（）…—～`, and the turn's slots; digits are left out, so a number can only come from a slot.
+All fields are required. Text holds CJK ideographs, full-width punctuation `，。、！？：；「」『』（）…—～`, and the turn's slots; digits are left out, so a number can only come from a slot. A half-width space may stand only beside `{price}` or `{offer}`.
 
 The pattern blocks the foreign-script and Latin fragments a small model drifts into. It cannot block simplified characters, which share the CJK range, nor a name written out instead of its slot.
 
@@ -322,6 +322,8 @@ A row of `train.csv`, `validation.csv`, or `test.csv` is one bargaining turn. Ro
 | `'info' must be set only for intent 'inquire'`      | Info on another intent             |
 | `Threat must have attitude 'severe'`                | A threat with another attitude     |
 | `Message number {n} is neither the price nor the offer` | A number no slot can hold      |
+| `Message number {n} needs a space beside Chinese`   | A number touching a Chinese character |
+| `Message has a space away from a number`            | A space not between a number and Chinese |
 | `Note must not hold numbers`                        | A digit or Chinese numeral in a note |
 | `Note must not name the currency`                   | The row's currency in a note       |
 | `Note must be at most 20 characters`                | A note over the length limit       |
