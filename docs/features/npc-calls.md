@@ -157,6 +157,8 @@ Inquire asks about anything outside this deal; a question about the item stays c
 | `offer`   | Names a price for the item                         |
 | `haggle`  | Asks the price or bargains without naming one      |
 | `chat`    | Talks about the item or the deal, greets, thanks, or remarks |
+
+A chat reply reacts with the merchant's opinion or feeling and adds no fact about the item beyond its name and what the player said; facts belong to the game.
 | `threat`  | Threatens the NPC or the shop                      |
 | `inquire` | Asks about anything outside this deal              |
 
