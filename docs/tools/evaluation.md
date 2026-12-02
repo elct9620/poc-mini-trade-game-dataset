@@ -22,8 +22,9 @@ bundle exec ruby bin/evaluate test.csv --endpoint http://127.0.0.1:8080/v1 --jso
 | `--no-cache-prompt` | Send `cache_prompt: false` to llama-server           |
 | `--collision`       | Score only rows where the currency collides with a noun |
 | `--report`          | Write each row's replies and checks as JSONL         |
+| `--parallel`        | Ask N rows at once; serve with N slots (`-np N`)     |
 
-Prompts use the test currencies and names with full history, as a test conversion does. With `--json-schema` each call sends the schema built for its turn's variables. Replies use greedy decoding so runs repeat.
+Prompts use the test currencies and names with full history, as a test conversion does. With `--json-schema` each call sends the schema built for its turn's variables. Replies use greedy decoding so runs repeat. Rows take their history from the split, not from earlier replies, so `--parallel` changes only how fast a run finishes; the report keeps row order.
 
 ### Collision Check
 
@@ -159,3 +160,4 @@ The tool is complete when these hold:
 5. An unreachable endpoint or a failed response prints an error and exits with code 1.
 6. A recall row reports `history_used` on the call it names, and nil on the other.
 7. The summary gives every metric per learning slice with the slice's row count.
+8. With `--parallel N`, up to N rows are asked at once and results keep row order.

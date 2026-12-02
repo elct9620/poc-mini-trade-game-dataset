@@ -26,26 +26,28 @@ class Evaluation
   # extract_client - An object that responds to complete(messages, schema:, name:) for the extract call.
   # render_client - The same for the render call.
   # collision - true scores only rows whose line names the item, with the item's word as the currency.
-  def initialize(dataset, extract_client, render_client, collision: false)
+  # parallel - How many rows are asked at once; the server needs as many slots for the requests to overlap.
+  def initialize(dataset, extract_client, render_client, collision: false, parallel: 1)
     @dataset = dataset
     @extract_client = extract_client
     @render_client = render_client
     @collision = collision
+    @parallel = parallel
   end
 
   # Executes the evaluation.
   #
-  # Returns one hash per row with both replies, their checks, and the turn's latency in seconds.
+  # Returns one hash per row, in row order, with both replies, their checks, and the turn's latency in seconds.
+  # Rows are independent, since each prompt takes its history from the dataset, so they can be asked concurrently.
   def execute
-    rows.map do |row|
-      currency = @collision ? Currency.collision(row) : Currency.pick(row, Currency::TEST)
-      names = Names.pick(row, Names::TEST)
-      (extract, render), latency = timed { [ask(:extract, row, currency, names), ask(:render, row, currency, names)] }
-      result = { 'id' => row['id'], 'currency' => currency, 'extract_reply' => extract, 'render_reply' => render,
-                 'extract' => Judge.extract(row, extract), 'render' => Judge.render(row, render, currency, names),
-                 'latency' => latency, 'slices' => Slices.of(row) }
-      recall(result, row, currency, names)
-    end
+    queue = Queue.new
+    rows.each_with_index { |row, index| queue << [row, index] }
+    queue.close
+    results = []
+    Array.new(@parallel) do
+      Thread.new { while (row, index = queue.pop) do results[index] = evaluate(row) end }
+    end.each(&:join)
+    results
   end
 
   # Returns the summary of results; see Evaluation::Summary.
@@ -54,6 +56,16 @@ class Evaluation
   end
 
   private
+
+  def evaluate(row)
+    currency = @collision ? Currency.collision(row) : Currency.pick(row, Currency::TEST)
+    names = Names.pick(row, Names::TEST)
+    (extract, render), latency = timed { [ask(:extract, row, currency, names), ask(:render, row, currency, names)] }
+    result = { 'id' => row['id'], 'currency' => currency, 'extract_reply' => extract, 'render_reply' => render,
+               'extract' => Judge.extract(row, extract), 'render' => Judge.render(row, render, currency, names),
+               'latency' => latency, 'slices' => Slices.of(row) }
+    recall(result, row, currency, names)
+  end
 
   def rows
     all = @dataset.map(&:to_h)

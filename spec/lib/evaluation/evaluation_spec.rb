@@ -52,6 +52,38 @@ RSpec.describe Evaluation do
     end
   end
 
+  describe '#execute in parallel' do
+    subject(:results) { described_class.new(rows, slow_client, slow_client, parallel: 3).execute }
+
+    let(:rows) { Array.new(6) { |index| VALID_ROW.merge('id' => "row#{index}") } }
+    # Holds each request briefly and records the most requests in flight at once.
+    let(:slow_client) do
+      Class.new do
+        attr_reader :most
+
+        def initialize
+          @lock = Mutex.new
+          @open = 0
+          @most = 0
+        end
+
+        def complete(_messages, schema: nil, name: nil)
+          @lock.synchronize { @most = [@most, @open += 1].max }
+          sleep 0.02
+          @lock.synchronize { @open -= 1 }
+          name == 'extract' ? '{}' : '{"message":""}'
+        end
+      end.new
+    end
+
+    it { expect(results.map { |result| result['id'] }).to eq(rows.map { |row| row['id'] }) }
+
+    it 'is expected to ask several rows at once' do
+      results
+      expect(slow_client.most).to eq(3)
+    end
+  end
+
   describe '#execute with collision' do
     subject(:results) { described_class.new(rows, extract_client, render_client, collision: true).execute }
 
