@@ -72,11 +72,11 @@ Each row is one turn of a negotiation; the previous turn and the history come fr
 
 Validation and test use currencies that never appear in training, so they measure whether replies follow an unseen currency. The splits aim at 80/10/10 of the rows: validation is the eval set during training and selects the checkpoint, test scores the chosen one once. Their names and currencies are held out, so a row never moves between splits; a split is resized by sampling whole dialogues within it.
 
-| Split      | Rows | Use                  |
-|------------|------|----------------------|
-| train      | 2543 | Fine-tuning          |
-| validation | 888  | Checkpoint selection |
-| test       | 806  | Final scoring        |
+| Split      | Rows | Use                            |
+|------------|------|--------------------------------|
+| train      | 3232 | Fine-tuning                    |
+| validation | 405  | Eval set, checkpoint selection |
+| test       | 405  | Final scoring                  |
 
 Items never repeat across splits.
 
