@@ -70,7 +70,7 @@ Each row is one turn of a negotiation; the previous turn and the history come fr
 
 ## Data Splits
 
-Validation and test use currencies that never appear in training, so they measure whether replies follow an unseen currency.
+Validation and test use currencies that never appear in training, so they measure whether replies follow an unseen currency. The splits aim at 80/10/10 of the rows: validation is the eval set during training and selects the checkpoint, test scores the chosen one once. Their names and currencies are held out, so a row never moves between splits; a split is resized by sampling whole dialogues within it.
 
 | Split      | Rows | Use                  |
 |------------|------|----------------------|

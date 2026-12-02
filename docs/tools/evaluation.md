@@ -102,7 +102,7 @@ An extract row right without history is not counted, so a lucky guess is not tak
 
 ### Learning Slices
 
-Each row is tagged with the learning points it exercises, and the summary repeats every metric per slice. An aggregate rate hides a point the model rarely practised, so a slice shows where to add data.
+Each row is tagged with the learning points it exercises, and the summary repeats every metric per slice. An aggregate rate hides a point the model rarely practised, so a slice shows which ability the model fails. A failing slice is a reason to check whether more data helps, by training on a larger and a smaller train set and comparing; a slice sets no row target.
 
 | Slice family | Tags a row by                                        |
 |--------------|------------------------------------------------------|
