@@ -39,7 +39,16 @@ class Evaluation
              elsif line.include?("#{row['offer']}#{row['currency']}") then 'offer:digits'
              else 'offer:no-unit'
              end
-      [form, ('offer:first-turn' if row['turn'].to_s == '1')]
+      [form, price(row), ('offer:first-turn' if row['turn'].to_s == '1')]
+    end
+
+    # An offer above the price is a deal the player sweetens, a case bargaining data rarely shows.
+    def price(row)
+      case row['offer'].to_i <=> row['price'].to_i
+      when 1 then 'offer:above-price'
+      when 0 then 'offer:at-price'
+      else 'offer:below-price'
+      end
     end
 
     def subject(row)
@@ -67,6 +76,6 @@ class Evaluation
                .select { |_, slot| message.match?(slot) }.keys.map { |kind| "slot:#{kind}" }
     end
 
-    private_class_method :labels, :offer, :subject, :context, :render
+    private_class_method :labels, :offer, :price, :subject, :context, :render
   end
 end

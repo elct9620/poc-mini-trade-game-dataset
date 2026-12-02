@@ -12,7 +12,7 @@ RSpec.describe Evaluation::Slices do
       let(:row) { VALID_ROW }
 
       it 'is expected to name its labels, offer form, context, and render cell' do
-        expect(slices).to eq(%w[intent:offer attitude:plain offer:digits history:none cell:counter/neutral relationship:allied])
+        expect(slices).to eq(%w[intent:offer attitude:plain offer:digits offer:below-price history:none cell:counter/neutral relationship:allied])
       end
     end
 
@@ -21,6 +21,18 @@ RSpec.describe Evaluation::Slices do
 
       it { is_expected.to include('offer:no-unit', 'offer:first-turn', 'line:short') }
       it { is_expected.not_to include('slot:offer') }
+    end
+
+    context 'when an offer meets the price' do
+      let(:row) { VALID_ROW.merge('offer' => '5170', 'input' => '5170金幣') }
+
+      it { is_expected.to include('offer:at-price') }
+    end
+
+    context 'when an offer goes above the price' do
+      let(:row) { VALID_ROW.merge('offer' => '5500', 'input' => '5500金幣，多的不用找') }
+
+      it { is_expected.to include('offer:above-price') }
     end
 
     context 'when an offer writes Chinese numerals' do

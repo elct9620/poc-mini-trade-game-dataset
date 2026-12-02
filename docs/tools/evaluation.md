@@ -107,7 +107,7 @@ Each row is tagged with the learning points it exercises, and the summary repeat
 | Slice family | Tags a row by                                        |
 |--------------|------------------------------------------------------|
 | Labels       | `intent:*`, `attitude:*`, `topic:*`                  |
-| Offer        | `offer:digits`, `offer:numerals`, `offer:no-unit`, `offer:first-turn` |
+| Offer        | `offer:digits`, `offer:numerals`, `offer:no-unit`, `offer:first-turn`, `offer:below-price`, `offer:at-price`, `offer:above-price` |
 | Subject      | `subject:registered`, `subject:unregistered`, `subject:unnamed` |
 | Context      | `history:none`, `history:some`, `history:long`, `line:short`, `recall:*` |
 | Render       | `cell:action/emotion`, `relationship:*`, `info:*`, `slot:*` |
