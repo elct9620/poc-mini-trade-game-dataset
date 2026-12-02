@@ -129,7 +129,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 527,145,1,靈魂共鳴機械豎琴,neutral,金幣,place2=栗樹莊;place1=淺礁島,9430,栗樹莊是什麼樣的地方？,inquire,plain,,place,place2,問栗樹莊是什麼樣的地方,talk,,栗樹莊的栗子很有名,,栗樹莊啊，那裡的栗子很有名。
 528,145,2,靈魂共鳴機械豎琴,neutral,金幣,place2=栗樹莊;place1=淺礁島,9430,那把豎琴5696金幣賣我吧。,offer,plain,5696,,,出價,counter,9430,,,不行，這把豎琴要 9430 金幣。
 529,145,3,靈魂共鳴機械豎琴,neutral,金幣,place2=栗樹莊;place1=淺礁島,9430,請問一下，那裡怎麼走？,inquire,polite,,place,place2,問栗樹莊怎麼走,talk,,栗樹莊跟著路標走就能到,extract,栗樹莊跟著路標走就能到了。
-530,146,1,靈魂共鳴機械豎琴,neutral,金幣,place2=栗樹莊;place1=淺礁島,9430,淺礁島有什麼？,inquire,plain,,place,place1,問淺礁島有什麼,talk,,淺礁島退潮時會露出礁石,,淺礁島退潮的時候會露出一大片礁石。
+530,146,1,靈魂共鳴機械豎琴,neutral,金幣,place2=栗樹莊;place1=淺礁島,9430,淺礁島有什麼？,inquire,plain,,place,place1,問淺礁島有什麼,talk,,淺礁島退潮時會露出礁石,,淺礁島退潮的時候會露出礁石。
 531,146,2,靈魂共鳴機械豎琴,neutral,金幣,place2=栗樹莊;place1=淺礁島,9430,那把豎琴5696金幣賣我吧。,offer,plain,5696,,,出價,counter,9430,,,不行，這把豎琴要 9430 金幣。
 532,146,3,靈魂共鳴機械豎琴,neutral,金幣,place2=栗樹莊;place1=淺礁島,9430,請問一下，那裡怎麼走？,inquire,polite,,place,place1,問淺礁島怎麼走,talk,,淺礁島跟著路標走就能到,extract,跟著路標走就能到淺礁島了。
 533,147,1,釘咒稻草人偶,hostile,金幣,person2=釀酒師拉斐;person1=鐘匠哈羅,935,你知道釀酒師拉斐嗎？,inquire,plain,,people,person2,問是否認識釀酒師拉斐,talk,,釀酒師拉斐的酒窖在鎮外,,釀酒師拉斐的酒窖在鎮外，問完就走吧。
@@ -161,7 +161,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 604,175,1,釘咒稻草人偶,neutral,金幣,,935,請問多少錢,haggle,polite,,,,問價格,counter,935,,,這個要 935 金幣。
 605,175,2,釘咒稻草人偶,neutral,金幣,,935,就690吧，可以嗎,offer,plain,690,,,出價,counter,935,,,不行，這個要 935 金幣，不能再少了。
 606,176,1,星穹鏡淵之門,friendly,金幣,place1=青磚窯;place2=雲杉驛,9020,你快說，附近有什麼好吃的店,inquire,mild,,place,,問附近有什麼好吃的店,talk,,青磚窯有間很好吃的麵攤,,好吃的，去青磚窯找找，那邊有間麵攤很不錯的。
-607,176,2,星穹鏡淵之門,friendly,金幣,place1=青磚窯;place2=雲杉驛,9020,請問哪有旅店,inquire,polite,,place,,問哪裡有旅店,talk,,雲杉驛旁邊有旅店,,雲杉驛那邊就有旅店，很好找。
+607,176,2,星穹鏡淵之門,friendly,金幣,place1=青磚窯;place2=雲杉驛,9020,請問哪有旅店,inquire,polite,,place,,問哪裡有旅店,talk,,雲杉驛旁邊有旅店,,雲杉驛旁邊就有旅店。
 611,178,1,亡者骨鈴,allied,金幣,,463,老闆，不好意思，可以麻煩你告訴我這個要多少錢嗎,haggle,polite,,,,問價格,counter,463,,,亡者骨鈴要 463 金幣。
 612,178,2,亡者骨鈴,allied,金幣,,463,麻煩算356,offer,polite,356,,,出價，請求算便宜,counter,463,,,這不行啦，還是要 463 金幣。
 619,181,1,亡者骨鈴,allied,金幣,person1=鐘匠哈羅,463,請問這個多少錢,haggle,polite,,,,問價格,counter,463,,,亡者骨鈴，463 金幣就好。

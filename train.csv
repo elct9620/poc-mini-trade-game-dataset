@@ -236,7 +236,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 259,66,1,霧濛玻璃酒壺,neutral,金幣,person1=漁夫老泰;person2=醫女蘇禾;place1=黃麥牧場,88,請問這個酒壺怎麼賣？,haggle,polite,,,,問酒壺怎麼賣,counter,88,,,霧濛玻璃酒壺，一個 88 金幣。
 260,66,2,霧濛玻璃酒壺,neutral,金幣,person1=漁夫老泰;person2=醫女蘇禾;place1=黃麥牧場,88,謝謝你，這個酒壺很特別，88金幣可以嗎？,offer,polite,88,,,稱讚酒壺特別，出價,sell,88,,,可以，88 金幣就好。
 261,67,1,翠綠解咒藥劑,neutral,金幣,place1=霧鳴谷,500,不好意思，這瓶藥劑看起來不錯，能不能250金幣賣我？,offer,polite,250,,,稱讚藥劑，出價,counter,490,,,差太大了，這種解咒藥劑最低 490 金幣。
-262,67,2,翠綠解咒藥劑,neutral,金幣,place1=霧鳴谷,490,這瓶藥劑可以解什麼樣的咒？,chat,plain,,,,問藥劑能解什麼咒,talk,,,,是解咒用的藥劑，有需要的話價格好談。
+262,67,2,翠綠解咒藥劑,neutral,金幣,place1=霧鳴谷,490,這瓶藥劑可以解什麼樣的咒？,chat,plain,,,,問藥劑能解什麼咒,talk,,,,是解咒用的藥劑，什麼咒要看情況。
 263,67,3,翠綠解咒藥劑,neutral,金幣,place1=霧鳴谷,490,你這瓶藥根本是色水，騙人的吧！,haggle,severe,,,,斥藥劑是色水，質疑騙人,leave,,,,說話這麼難聽，我不賣你了，你走吧。
 264,68,1,彩虹蝶舞花露,hostile,金幣,place1=南坡茶園;person1=藥師阿月;person2=織工芙蘭,41600,那瓶花露什麼價？,haggle,plain,,,,問花露什麼價,counter,41600,,,彩虹蝶舞花露，41600 金幣，不二價。
 265,68,2,彩虹蝶舞花露,hostile,金幣,place1=南坡茶園;person1=藥師阿月;person2=織工芙蘭,41600,請問可以算12480金幣嗎？謝謝。,offer,polite,12480,,,出價，請求算便宜,leave,,,,差這麼多還想談？我沒興趣，別浪費我的時間。
@@ -264,7 +264,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 286,78,2,遊牧羊皮袍,neutral,金幣,,163,這件袍子是用哪種羊皮做的？,chat,plain,,,,問袍子用哪種羊皮,talk,,,,皮的種類我沒細問，不過看起來很厚實。
 287,78,3,遊牧羊皮袍,neutral,金幣,,163,冬天穿這件袍子會不會冷？,chat,plain,,,,問冬天穿會不會冷,talk,,,,羊皮袍總不會比單衣冷，你穿上就知道。
 288,78,4,遊牧羊皮袍,neutral,金幣,,163,不好意思，可否以114金幣賣給我，謝謝。,offer,polite,114,,,出價,counter,159,,,還不夠，159 金幣。
-289,78,5,遊牧羊皮袍,neutral,金幣,,159,你們部落的人都這樣穿嗎？,inquire,plain,,self,,問部落人是否都這樣穿,talk,,遊牧人家大多這樣穿,,遊牧的人家大多這樣穿，騎馬方便，也耐用。
+289,78,5,遊牧羊皮袍,neutral,金幣,,159,你們部落的人都這樣穿嗎？,inquire,plain,,self,,問部落人是否都這樣穿,talk,,遊牧人家大多這樣穿,,遊牧的人家大多這樣穿，你看了也覺得特別吧？
 290,78,6,遊牧羊皮袍,neutral,金幣,,159,我誠心想買，130金幣，拜託了。,offer,polite,130,,,表明誠心想買，出價,counter,151,,,誠意不錯，151 金幣吧。
 291,78,7,遊牧羊皮袍,neutral,金幣,,151,這件袍子可以水洗嗎？,chat,plain,,,,問袍子能否水洗,talk,,,,你是想常洗，還是偶爾才穿一次？
 292,78,8,遊牧羊皮袍,neutral,金幣,,151,謝謝你的耐心，一百四十七金幣可以嗎？,offer,polite,147,,,道謝，出價,sell,147,,,可以，147 金幣賣你。
@@ -370,7 +370,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 394,106,3,石碑解碼符文盤,friendly,金幣,person1=守衛格倫;place1=月影湖,1093,我出874金幣可以嗎？,offer,plain,874,,,出價,counter,1071,,,好吧，再算你便宜一點，1071 金幣。
 395,106,4,石碑解碼符文盤,friendly,金幣,person1=守衛格倫;place1=月影湖,1071,拜託啦，874金幣就好，下次再來捧場。,offer,polite,874,,,出價，承諾下次再來,counter,1071,,,我真的很想賣你，不過 1071 金幣就是底線了。
 396,106,5,石碑解碼符文盤,friendly,金幣,person1=守衛格倫;place1=月影湖,1071,謝謝你的照顧，874金幣能成嗎？,offer,polite,874,,,道謝，出價,counter,1071,,,唉，同樣的話說第三次了，1071 金幣。
-397,106,6,石碑解碼符文盤,friendly,金幣,person1=守衛格倫;place1=月影湖,1071,對了，這個符文盤要怎麼啟動？,chat,plain,,,,問符文盤怎麼啟動,talk,,,,怎麼啟動買回去再慢慢研究，價格好談。
+397,106,6,石碑解碼符文盤,friendly,金幣,person1=守衛格倫;place1=月影湖,1071,對了，這個符文盤要怎麼啟動？,chat,plain,,,,問符文盤怎麼啟動,talk,,,,怎麼啟動買回去再慢慢研究。
 398,106,7,石碑解碼符文盤,friendly,金幣,person1=守衛格倫;place1=月影湖,1071,不夠便宜,haggle,plain,,,,嫌價仍貴,counter,1071,,,我已經很有耐心了，1071 金幣，不二價。
 399,106,8,石碑解碼符文盤,friendly,金幣,person1=守衛格倫;place1=月影湖,1071,再少一點嘛,haggle,plain,,,,要求再降價,leave,,,,好啦好啦，今天不談了，改天再來吧。
 400,107,1,防沙皮護目鏡,friendly,金幣,,120,把護目鏡交出來，不然我就動手搶了！,threat,severe,,,,威脅要動手搶,leave,,,,敢搶到我頭上？衛兵，把這個人趕出去！
@@ -1156,7 +1156,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 1265,327,3,補丁麻布駝袋,friendly,金幣,person1=郵差阿祿,54,我出45金幣，不能再高了。,offer,plain,45,,,出價，說不會再加價,counter,52,,,45 金幣還是低，52 金幣怎麼樣？
 1266,327,4,補丁麻布駝袋,friendly,金幣,person1=郵差阿祿,52,那50好了。,offer,plain,50,,,出價，提議小幅加價,sell,50,,,好，50 金幣賣你，下次多來捧場。
 1267,328,1,靈魂寶石,friendly,金幣,place1=灰岩礦坑;place2=蘆葦渡口;place3=老磨坊,1150,我正在找能儲存魔力的東西，這顆靈魂寶石應該可以吧？,haggle,plain,,,,說要儲存魔力，問寶石是否合用,counter,1150,,,當然可以，靈魂寶石 1150 金幣，品質保證。
-1268,328,2,靈魂寶石,friendly,金幣,place1=灰岩礦坑;place2=蘆葦渡口;place3=老磨坊,1150,這顆寶石裡面的光怎麼會不停流動？,chat,plain,,,,問寶石內光為何流動,talk,,,,光流動才迷人，看久了讓人著迷，喜歡的話價格好談。
+1268,328,2,靈魂寶石,friendly,金幣,place1=灰岩礦坑;place2=蘆葦渡口;place3=老磨坊,1150,這顆寶石裡面的光怎麼會不停流動？,chat,plain,,,,問寶石內光為何流動,talk,,,,光流動才迷人，看久了讓人著迷。
 1269,328,3,靈魂寶石,friendly,金幣,place1=灰岩礦坑;place2=蘆葦渡口;place3=老磨坊,1150,算我八百零五吧。,offer,plain,805,,,出價，提議較低價,counter,1127,,,這樣太低，1127 金幣，我已經算你便宜了。
 1270,328,4,靈魂寶石,friendly,金幣,place1=灰岩礦坑;place2=蘆葦渡口;place3=老磨坊,1127,那920總可以了吧。,offer,plain,920,,,出價，提議再降價,counter,1090,,,還是低了點，自己人才算你 1090 金幣。
 1271,328,5,靈魂寶石,friendly,金幣,place1=灰岩礦坑;place2=蘆葦渡口;place3=老磨坊,1090,一千零三十五，這樣可以吧？,offer,plain,1035,,,出價，提議小幅加價,counter,1053,,,快到了，1053 金幣，再低我真的要賠了。
@@ -1626,7 +1626,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 1752,455,1,冬至巨型薑餅城堡,hostile,金幣,person1=織工芙蘭;person2=牧師瑟拉,18400,櫃檯上那座薑餅城堡要賣多少錢,haggle,plain,,,,問薑餅城堡的價格,counter,18400,,,18400 金幣，要買就快點，別囉嗦。
 1753,455,2,冬至巨型薑餅城堡,hostile,金幣,person1=織工芙蘭;person2=牧師瑟拉,18400,你就跟我講講芙蘭嘛,inquire,plain,,people,person1,問織工芙蘭的事,talk,,織工芙蘭的布織得不錯,,織工芙蘭的布織得不錯的，就這樣。
 1754,455,3,冬至巨型薑餅城堡,hostile,金幣,person1=織工芙蘭;person2=牧師瑟拉,18400,我最多出11745金幣，到底賣不賣,offer,mild,11745,,,出價，催問賣不賣,counter,18400,,,11745 金幣？少作夢了，要買就付 18400 金幣。
-1755,455,4,冬至巨型薑餅城堡,hostile,金幣,person1=織工芙蘭;person2=牧師瑟拉,18400,還有別的貨吧,inquire,plain,,trade,,問有沒有別的貨,talk,,店裡也賣冬季的節慶裝飾,,有，冬季裝飾都在後面，自己看。
+1755,455,4,冬至巨型薑餅城堡,hostile,金幣,person1=織工芙蘭;person2=牧師瑟拉,18400,還有別的貨吧,inquire,plain,,trade,,問有沒有別的貨,talk,,店裡也賣冬季的節慶裝飾,,有，冬季的節慶裝飾也有賣，自己看。
 1756,455,5,冬至巨型薑餅城堡,hostile,金幣,person1=織工芙蘭;person2=牧師瑟拉,18400,請問最近有什麼新鮮事,inquire,polite,,news,,問最近有什麼新鮮事,talk,,鎮上最近在準備冬至慶典,,鎮上在準備冬至慶典，沒別的事了，別擋路。
 1757,456,1,不滅爐火聖杖,neutral,金幣,place1=長石街;place2=黃麥牧場,18000,怎麼去青苔洞窟,inquire,plain,,place,,問怎麼去某個陌生地點,talk,,,,沒聽過這個地方，你問別人吧。
 1758,456,2,不滅爐火聖杖,neutral,金幣,place1=長石街;place2=黃麥牧場,18000,聖杖看起來是木頭做的，頂端還有顆圓形的石頭,chat,plain,,,,說聖杖是木頭做，頂端有石頭,talk,,,,對，木頭杖身加上頂端的石頭，拿起來很穩。
@@ -1740,7 +1740,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 1866,491,1,天火嘉年華煙火寶典,hostile,金幣,person1=廚娘阿桂;place1=晨鐘神殿;place2=月影湖,11960,請問多少錢？,haggle,polite,,,,問寶典價格,counter,11960,,,11960 金幣，要買就快點。
 1867,491,2,天火嘉年華煙火寶典,hostile,金幣,person1=廚娘阿桂;place1=晨鐘神殿;place2=月影湖,11960,怎麼找別的貨？,inquire,plain,,trade,,問怎麼找別的貨,talk,,晨鐘神殿旁有人在買賣雜貨,,雜貨去晨鐘神殿旁邊找，別在我這耗時間。
 1868,491,3,天火嘉年華煙火寶典,hostile,金幣,person1=廚娘阿桂;place1=晨鐘神殿;place2=月影湖,11960,麻煩7748金幣賣我吧,offer,polite,7748,,,出價，拜託成交,counter,11960,,,7748 金幣？不行，11960 金幣不能少。
-1869,491,4,天火嘉年華煙火寶典,hostile,金幣,person1=廚娘阿桂;place1=晨鐘神殿;place2=月影湖,11960,從這走過去不遠吧,inquire,plain,,place,place1,問去晨鐘神殿遠不遠,talk,,晨鐘神殿就在月影湖旁邊,,晨鐘神殿就在月影湖旁邊，不遠，自己走過去。
+1869,491,4,天火嘉年華煙火寶典,hostile,金幣,person1=廚娘阿桂;place1=晨鐘神殿;place2=月影湖,11960,從這走過去不遠吧,inquire,plain,,place,place1,問去晨鐘神殿遠不遠,talk,,晨鐘神殿就在月影湖旁邊,,晨鐘神殿就在月影湖旁邊，你自己走過去看看。
 1870,491,5,天火嘉年華煙火寶典,hostile,金幣,person1=廚娘阿桂;place1=晨鐘神殿;place2=月影湖,11960,拜託8640,offer,polite,8640,,,出價，拜託成交,counter,11960,,,8640 金幣？別想了，11960 金幣才賣。
 1871,491,6,天火嘉年華煙火寶典,hostile,金幣,person1=廚娘阿桂;place1=晨鐘神殿;place2=月影湖,11960,您做這行好久,inquire,polite,,self,,問做這行多久,talk,,這家店開了很多年了,,做這行很多年了，你問這個幹嘛？
 1872,492,1,岩漿蜥蜴皮靴,neutral,金幣,person1=漁夫老泰;place1=暮光墓園,1658,不好意思，我想多了解一下暮光墓園呢,inquire,polite,,place,place1,問暮光墓園的情況,talk,,暮光墓園入夜後很少人敢靠近,,暮光墓園嗎？天黑以後很少有人敢靠近。
@@ -1758,7 +1758,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 1884,496,3,蜜蠟酒瓶塞,neutral,金幣,,403,最近這附近有發生什麼特別的事情,inquire,plain,,news,,問附近最近發生什麼事,talk,,最近有商人在收購舊武器,,聽說最近有商人在收購舊武器。
 1885,497,1,霞光雲母石,friendly,金幣,person1=商人卡洛;person2=牧師瑟拉;place1=月影湖,633,請問這顆石頭怎麼賣,haggle,polite,,,,問石頭價格,counter,633,,,這顆雲母石 633 金幣，品質很好的。
 1886,497,2,霞光雲母石,friendly,金幣,person1=商人卡洛;person2=牧師瑟拉;place1=月影湖,633,怎麼找商人卡洛，麻煩了,inquire,polite,,people,person1,問怎麼找商人卡洛,talk,,商人卡洛通常在市集擺攤,,商人卡洛，他通常都在市集擺攤。
-1887,497,3,霞光雲母石,friendly,金幣,person1=商人卡洛;person2=牧師瑟拉;place1=月影湖,633,還有別的貨,inquire,plain,,trade,,問還有沒有別的貨,talk,,本店也賣其他礦石,,還有，礦石類的東西我這邊都有賣。
+1887,497,3,霞光雲母石,friendly,金幣,person1=商人卡洛;person2=牧師瑟拉;place1=月影湖,633,還有別的貨,inquire,plain,,trade,,問還有沒有別的貨,talk,,本店也賣其他礦石,,還有，其他礦石我這邊也有賣。
 1888,497,4,霞光雲母石,friendly,金幣,person1=商人卡洛;person2=牧師瑟拉;place1=月影湖,633,石頭有點透光,chat,plain,,,,說石頭有點透光,talk,,,,對啊，這種雲母石會透光，在光下很特別。
 1889,497,5,霞光雲母石,friendly,金幣,person1=商人卡洛;person2=牧師瑟拉;place1=月影湖,633,請問哪有牧師,inquire,polite,,people,,問哪裡有牧師,talk,,月影湖有牧師,,想找牧師的話，月影湖那邊有。
 1890,497,6,霞光雲母石,friendly,金幣,person1=商人卡洛;person2=牧師瑟拉;place1=月影湖,633,444金幣，快點賣我,offer,mild,444,,,出價，催促成交,counter,633,,,444 金幣？不要開玩笑了，633 金幣才賣。
@@ -1780,7 +1780,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 1906,503,3,部落獵手蛙紋弩,hostile,金幣,person1=老獵人巴克;place1=舊港;place2=古井巷,575,附近有什麼地方可以逛,inquire,plain,,place,,問附近有什麼地方可逛,talk,,舊港是附近最熱鬧的地方,,要逛就去舊港，別擋我做生意。
 1907,504,1,暗月咒術師法袍,neutral,金幣,place1=鹿角客棧;place2=蘆葦渡口,13350,不好意思，請問這件法袍要賣多少錢呢,haggle,polite,,,,問法袍的價格,counter,13350,,,這件法袍的價格是 13350 金幣。
 1908,504,2,暗月咒術師法袍,neutral,金幣,place1=鹿角客棧;place2=蘆葦渡口,13350,最近有什麼新消息嗎？,inquire,plain,,news,,問最近有沒有新消息,talk,,最近有許多旅人經過,,有的，聽說最近有許多旅人經過。
-1909,504,3,暗月咒術師法袍,neutral,金幣,place1=鹿角客棧;place2=蘆葦渡口,13350,請問您怎麼會賣這類法袍,inquire,polite,,self,,問為何賣這類法袍,talk,,店主原本在蘆葦渡口做買賣,,我原本在蘆葦渡口做買賣，後來才轉賣這些的。
+1909,504,3,暗月咒術師法袍,neutral,金幣,place1=鹿角客棧;place2=蘆葦渡口,13350,請問您怎麼會賣這類法袍,inquire,polite,,self,,問為何賣這類法袍,talk,,店主原本在蘆葦渡口做買賣,,我原本在蘆葦渡口做買賣，你問這個做什麼？
 1910,504,4,暗月咒術師法袍,neutral,金幣,place1=鹿角客棧;place2=蘆葦渡口,13350,怎麼進貨的,inquire,plain,,trade,,問怎麼進貨,talk,,,,進貨的門路不方便透露，抱歉。
 1911,504,5,暗月咒術師法袍,neutral,金幣,place1=鹿角客棧;place2=蘆葦渡口,13350,拜託11165,offer,polite,11165,,,出價，請求算便宜,counter,13350,,,11165 金幣還是不行，這件法袍要 13350 金幣。
 1912,505,1,天使長裁光冠,friendly,金幣,place1=迷霧森林;place2=月影湖;place3=青苔洞窟,8250,快講青苔洞窟,inquire,mild,,place,place3,問青苔洞窟在哪,talk,,青苔洞窟在東邊山腳,,青苔洞窟啊，在東邊的山腳下。
@@ -1944,7 +1944,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 2055,541,2,時光女神永動懷錶,friendly,金幣,,19550,老闆，這個錶的做工真細緻。,chat,polite,,,,稱讚懷錶做工,talk,,,,你真識貨，每個細節都費了功夫。
 2056,541,3,時光女神永動懷錶,friendly,金幣,,19550,所以到底多少錢？,haggle,plain,,,,再問多少錢,counter,19550,,,19550 金幣，算是很實在了。
 2057,541,4,時光女神永動懷錶,friendly,金幣,,19550,13657吧,offer,plain,13657,,,出價,counter,19550,,render,13657 金幣太低囉，這支手錶要 19550 金幣。
-2345,541,5,時光女神永動懷錶,friendly,金幣,,19550,不好意思，我想找人修懷錶，請問要怎麼找？,inquire,polite,,people,,問怎麼找人修懷錶,talk,,鎮上有個鐘錶匠專門修錶,,有的，鎮上有個鐘錶匠專門修手錶，你可以去找他。
+2345,541,5,時光女神永動懷錶,friendly,金幣,,19550,不好意思，我想找人修懷錶，請問要怎麼找？,inquire,polite,,people,,問怎麼找人修懷錶,talk,,鎮上有個鐘錶匠專門修錶,,有的，鎮上有個鐘錶匠專門修錶，你可以去找他。
 2058,542,1,夢鄉絨毛眼罩,neutral,金幣,person1=船長海德,28,喂，這個眼罩看起來好廉價。,chat,mild,,,,嫌眼罩看起來廉價,talk,,,,是不是廉價，用過才知道，不買也沒關係。
 2059,542,2,夢鄉絨毛眼罩,neutral,金幣,person1=船長海德,28,這個眼罩怎麼賣？,haggle,plain,,,,問眼罩的價格,counter,28,,,28 金幣，價格很公道。
 2060,542,3,夢鄉絨毛眼罩,neutral,金幣,person1=船長海德,28,請問多少錢？,haggle,polite,,,,再問價格,counter,28,,render,剛才還嫌它廉價，現在問價了？28 金幣。
@@ -2054,11 +2054,11 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 2149,567,2,矮人鬍鬚梳,friendly,金幣,place1=鹿角客棧;person1=衛兵德古,26,這把梳子看起來很好用呢,chat,polite,,,,稱讚梳子好用,talk,,,,是啊，看起來挺順手的，我自己也蠻喜歡。
 2150,567,3,矮人鬍鬚梳,friendly,金幣,place1=鹿角客棧;person1=衛兵德古,26,這把梳子多少錢？,haggle,plain,,,,問梳子價格,counter,26,,,26 金幣，很便宜吧。
 2151,567,4,矮人鬍鬚梳,friendly,金幣,place1=鹿角客棧;person1=衛兵德古,26,客棧怎麼走,inquire,plain,,place,place1,問鹿角客棧怎麼走,talk,,鹿角客棧就在市集東邊的路口,render,鹿角客棧就在市集東邊的路口喔。
-2152,568,1,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,鹿角客棧是什麼樣的地方？,inquire,plain,,place,place1,問鹿角客棧是什麼地方,talk,,鹿角客棧提供熱湯和床位,,鹿角客棧，有熱湯也有床位，趕路的人都愛去。
+2152,568,1,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,鹿角客棧是什麼樣的地方？,inquire,plain,,place,place1,問鹿角客棧是什麼地方,talk,,鹿角客棧提供熱湯和床位,,鹿角客棧，有熱湯也有床位。
 2153,568,2,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,這條腰帶我出775金幣，可以嗎？,offer,plain,775,,,出價,counter,975,,,775 金幣太低囉，這條腰帶要 975 金幣才行。
 2154,568,3,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,那個原價到底是多少？,haggle,plain,,,,再問原價,counter,975,,,975 金幣，已經很實在了。
 2155,568,4,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,不好意思，請問那裡最近人多不多啊？,inquire,polite,,place,place1,問鹿角客棧最近人多不多,talk,,鹿角客棧最近人很多，相當熱鬧,extract,鹿角客棧最近人可多了，天天都很熱鬧呢。
-2156,569,1,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,北門市集有什麼好逛的？,inquire,plain,,place,place2,問北門市集有什麼好逛,talk,,北門市集天亮就開市,,北門市集，天一亮就開市了，想買什麼都找得到。
+2156,569,1,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,北門市集有什麼好逛的？,inquire,plain,,place,place2,問北門市集有什麼好逛,talk,,北門市集天亮就開市,,北門市集，天一亮就開市了。
 2157,569,2,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,這條腰帶我出775金幣，可以嗎？,offer,plain,775,,,出價,counter,975,,,775 金幣太低囉，這條腰帶要 975 金幣才行。
 2158,569,3,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,那個原價到底是多少？,haggle,plain,,,,再問原價,counter,975,,,975 金幣，這樣已經很實在了。
 2159,569,4,夜行蛛絲腰帶,friendly,金幣,place1=鹿角客棧;place2=北門市集,975,不好意思，請問那裡最近人多不多啊？,inquire,polite,,place,place2,問北門市集最近人多不多,talk,,北門市集最近人很多，相當熱鬧,extract,北門市集這陣子人來人往的，相當熱鬧。
@@ -2074,7 +2074,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 2167,572,2,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,這面旗多少錢？,haggle,plain,,,,問價格,counter,1853,,,1853 金幣，這面旗的做工可是頂級的。
 2168,572,3,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,麻煩算我1430金幣好嗎？,offer,polite,1430,,,出價，請求算便宜點,counter,1853,,,1430 金幣太低了，還是要 1853 金幣才行。
 2169,572,4,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,那個人好相處嗎？,inquire,plain,,people,person1,問醫女蘇禾好不好相處,talk,,醫女蘇禾為人親切，大家都喜歡,extract,醫女蘇禾脾氣很好，為人親切，大家都喜歡。
-2170,573,1,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,你認識藥師阿月嗎？,inquire,plain,,people,person2,問是否認識藥師阿月,talk,,藥師阿月擅長調配藥草,,藥師阿月擅長調配藥草，很多人找她呢。
+2170,573,1,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,你認識藥師阿月嗎？,inquire,plain,,people,person2,問是否認識藥師阿月,talk,,藥師阿月擅長調配藥草,,藥師阿月擅長調配藥草，你找她有事嗎？
 2171,573,2,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,這面旗多少錢？,haggle,plain,,,,問價格,counter,1853,,,1853 金幣，這面旗的做工可是頂級的喔。
 2172,573,3,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,麻煩算我1430金幣好嗎？,offer,polite,1430,,,出價，請求算便宜點,counter,1853,,,1430 金幣太低了啦，還是要 1853 金幣才行喔。
 2173,573,4,蒼鷹羽飾傳令旗,friendly,金幣,person1=醫女蘇禾;person2=藥師阿月,1853,那個人好相處嗎？,inquire,plain,,people,person2,問藥師阿月好不好相處,talk,,藥師阿月為人親切，大家都喜歡,extract,藥師阿月很好相處啊，為人很親切，大家都喜歡。
@@ -2109,8 +2109,8 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 2198,580,1,鐵木嫁接鋸,friendly,金幣,,403,最近有聽到什麼傳聞嗎？,inquire,plain,,news,,問最近有什麼傳聞,talk,,山邊最近發現了新的泉水,,有啊，聽說山邊最近發現了新的泉水，你可以去看看。
 2199,580,2,鐵木嫁接鋸,friendly,金幣,,403,嗯，原來是這樣啊。,chat,plain,,,,附和,talk,,,,對啊，你要是有興趣我可以多說一些。
 2200,580,3,鐵木嫁接鋸,friendly,金幣,,403,謝謝你，跟你聊天很愉快。,chat,polite,,,,道謝,talk,,,,哈哈，我也是啊，歡迎常來聊。
-2201,580,4,鐵木嫁接鋸,friendly,金幣,,403,剛剛說的那個後來怎麼了？,inquire,plain,,news,,追問山邊泉水的後續,talk,,泉水後來被鎮民圍起來保護,extract,後來啊，鎮民把泉水圍起來保護了，大家都很珍惜。
-2202,581,1,鐵木嫁接鋸,friendly,金幣,place1=晨鐘神殿;person1=礦工巴魯;person2=農夫老杜,403,這把鋸子是哪裡來的？,chat,plain,,,,問鋸子的來歷,talk,,,,哪裡來的先不管，你喜歡這把鋸子的話，價格好談。
+2201,580,4,鐵木嫁接鋸,friendly,金幣,,403,剛剛說的那個後來怎麼了？,inquire,plain,,news,,追問山邊泉水的後續,talk,,泉水後來被鎮民圍起來保護,extract,後來啊，鎮民把泉水圍起來保護了。
+2202,581,1,鐵木嫁接鋸,friendly,金幣,place1=晨鐘神殿;person1=礦工巴魯;person2=農夫老杜,403,這把鋸子是哪裡來的？,chat,plain,,,,問鋸子的來歷,talk,,,,哪裡來的先不管，你喜歡這把鋸子就好。
 2203,581,2,鐵木嫁接鋸,friendly,金幣,place1=晨鐘神殿;person1=礦工巴魯;person2=農夫老杜,403,嗯，原來是這樣啊。,chat,plain,,,,附和,talk,,,,對啊，你要是有興趣我可以多說些。
 2204,581,3,鐵木嫁接鋸,friendly,金幣,place1=晨鐘神殿;person1=礦工巴魯;person2=農夫老杜,403,謝謝你，跟你聊天很愉快。,chat,polite,,,,道謝,talk,,,,哈哈，我也是啊，歡迎常來聊。
 2205,581,4,鐵木嫁接鋸,friendly,金幣,place1=晨鐘神殿;person1=礦工巴魯;person2=農夫老杜,403,我先看看這把鋸子好了。,chat,plain,,,,說先看看鋸子,talk,,,extract,好，你慢慢看。
@@ -2118,7 +2118,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 2206,582,1,旅商粗布帳篷,allied,金幣,place1=晨鐘神殿,203,晨鐘神殿要怎麼走？,inquire,plain,,place,place1,問晨鐘神殿怎麼走,talk,,晨鐘神殿沿大路往北就到,,晨鐘神殿，沿著大路往北走就到了。
 2207,582,2,旅商粗布帳篷,allied,金幣,place1=晨鐘神殿,203,這頂帳篷多少錢？,haggle,plain,,,,問價格,counter,203,,,203 金幣，算你實在價。
 2208,582,3,旅商粗布帳篷,allied,金幣,place1=晨鐘神殿,203,晨鐘神殿要怎麼走？,inquire,plain,,place,place1,再問晨鐘神殿怎麼走,talk,,晨鐘神殿沿大路往北就到,render,剛說過，晨鐘神殿沿大路往北就到了。
-2209,583,1,旅商粗布帳篷,allied,金幣,place1=晨鐘神殿,203,你這邊還有賣別的帳篷嗎？,inquire,plain,,trade,,問還有沒有賣別的帳篷,talk,,還有睡袋和地墊,,有啊，還有睡袋和地墊，旅人都愛買。
+2209,583,1,旅商粗布帳篷,allied,金幣,place1=晨鐘神殿,203,你這邊還有賣別的帳篷嗎？,inquire,plain,,trade,,問還有沒有賣別的帳篷,talk,,還有睡袋和地墊,,有啊，還有睡袋和地墊。
 2210,583,2,旅商粗布帳篷,allied,金幣,place1=晨鐘神殿,203,這頂帳篷多少錢？,haggle,plain,,,,問價格,counter,203,,,203 金幣，算你實在價。
 2211,583,3,旅商粗布帳篷,allied,金幣,place1=晨鐘神殿,203,晨鐘神殿要怎麼走？,inquire,plain,,place,place1,問晨鐘神殿怎麼走,talk,,晨鐘神殿沿大路往北就到,render,晨鐘神殿啊，沿著大路往北走就到了，很好找。
 2212,584,1,天象主宰星盤,friendly,金幣,person1=水手阿鯨,4715,喂，這個星盤看起來真的很普通耶。,chat,mild,,,,嘲笑星盤很普通,talk,,,,普通？這個星盤可是我的寶貝，你再看仔細一點。
@@ -2134,11 +2134,11 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 2220,588,1,蝕刻水晶短杖,hostile,金幣,person1=水手阿鯨,403,這支短杖怎麼賣？,haggle,plain,,,,問短杖價格,counter,403,,,403 金幣，要買就快一點。
 2221,588,2,蝕刻水晶短杖,hostile,金幣,person1=水手阿鯨,403,難怪都沒人啊,chat,mild,,,,嘲笑店裡沒人,talk,,,,不買就別囉嗦，少在這裡礙事。
 2222,589,1,蝕刻水晶短杖,hostile,金幣,,403,這支短杖怎麼賣？,haggle,plain,,,,問短杖價格,counter,403,,,403 金幣，要買就快點。
-2223,589,2,蝕刻水晶短杖,hostile,金幣,,403,到底怎麼沒人,inquire,mild,,self,,問店為何沒客人,talk,,最近生意清淡,,生意本來就不好，要買就買，不買免問。
+2223,589,2,蝕刻水晶短杖,hostile,金幣,,403,到底怎麼沒人,inquire,mild,,self,,問店為何沒客人,talk,,最近生意清淡,,最近生意清淡，要買就買，不買免問。
 2224,590,1,金桂釀夢香膏,allied,金幣,,18000,我想知道金桂釀夢香膏要賣多少錢,haggle,plain,,,,問香膏價格,counter,18000,,,這罐香膏是 18000 金幣喔。
 2225,591,1,金桂釀夢香膏,allied,金幣,,18000,我想知道除了金桂釀夢香膏還賣什麼,inquire,plain,,trade,,問除了香膏還賣什麼,talk,,店裡還有別款香膏可挑,,我這裡還有別款香膏，慢慢挑。
 2226,592,1,時空之戒,neutral,金幣,person1=馬伕歐托;person2=樵夫大壯,27000,請問時空之戒怎麼賣？,haggle,polite,,,,問戒指價格,counter,27000,,,時空之戒是 27000 金幣。
-2227,593,1,時空之戒,neutral,金幣,,27000,請問別家戒指怎麼賣？,inquire,polite,,trade,,問別家戒指賣價,talk,,別的攤位也有賣戒指,,別的攤位也有賣戒指，款式各不相同。
+2227,593,1,時空之戒,neutral,金幣,,27000,請問別家戒指怎麼賣？,inquire,polite,,trade,,問別家戒指賣價,talk,,別的攤位也有賣戒指,,別的攤位也有賣戒指，你可以去看看。
 2228,594,1,鳳尾竹玉如意,allied,金幣,,44200,你覺得好看嗎,chat,plain,,,,問對如意的看法,talk,,,,玉色溫潤，雕工又細，我很喜歡。
 2229,595,1,鳳尾竹玉如意,allied,金幣,place1=北門市集;place2=南坡茶園;person1=守衛格倫,44200,你開店會累嗎,inquire,plain,,self,,問開店累不累,talk,,店主每天從早忙到晚,,忙是忙，不過習慣了，還好。
 2230,596,1,玄鐵重劍,friendly,金幣,person1=礦工巴魯,10500,我想問一下礦工巴魯是個怎麼樣的人,inquire,plain,,people,person1,問礦工巴魯是怎樣的人,talk,,礦工巴魯在礦坑工作，人很老實,,礦工巴魯在礦坑做事，人很老實。
@@ -2150,7 +2150,7 @@ id,dialogue,turn,item_name,relationship,currency,vars,price,input,intent,attitud
 2236,600,1,紫羅蘭紙牌戲法牌組,hostile,金幣,person1=老獵人巴克;place1=風語崖;person2=木匠阿榮,538,請問哪裡來的？,chat,polite,,,,問牌組從哪來,talk,,,,不清楚，反正貨是真的，要買就快買。
 2237,601,1,紫羅蘭紙牌戲法牌組,hostile,金幣,person1=衛兵德古,538,請問哪裡進貨？,inquire,polite,,trade,,問貨從哪裡進,talk,,貨都是向別的商人批來的,,貨都向別的商人批的，別問太多。
 2238,602,1,夜鴞斗篷,friendly,金幣,,500,生意真冷清啊,chat,mild,,,,嘲笑生意冷清,talk,,,,哈哈，你這張嘴，慢慢逛慢慢看啦。
-2239,603,1,夜鴞斗篷,friendly,金幣,,500,生意到底如何,inquire,mild,,self,,問生意如何,talk,,生意時好時壞，不一定,,哈哈，時好時壞，今天剛好比較閒。
+2239,603,1,夜鴞斗篷,friendly,金幣,,500,生意到底如何,inquire,mild,,self,,問生意如何,talk,,生意時好時壞，不一定,,哈哈，生意時好時壞，不一定。
 2240,604,1,鯨骨雕刻老漁夫魚叉,allied,金幣,,1625,你覺得這把魚叉怎麼樣？,chat,plain,,,,問對魚叉的看法,talk,,,,這把魚叉用料很紮實，我自己也很喜歡。
 2241,605,1,鯨骨雕刻老漁夫魚叉,allied,金幣,,1625,你平常都怎麼打發時間？,inquire,plain,,self,,問平常怎麼打發時間,talk,,每天天亮就開店,,我每天天一亮就開店，日子就這麼過。
 2242,606,1,暴雨耐用油燈,friendly,金幣,person1=鐵匠老胡,119,這盞油燈多少錢？,haggle,plain,,,,問價格,counter,119,,,這盞油燈 119 金幣，很耐用的。
